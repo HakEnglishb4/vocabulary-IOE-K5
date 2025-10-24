@@ -1,0 +1,1357 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ôn tập từ vựng tiếng Anh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+      .animate-pulse {
+        animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      @keyframes pulse {
+        0%, 100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: .8;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@18.2.0",
+          "react-dom/client": "https://esm.sh/react-dom@18.2.0/client"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-sky-50 text-gray-800 antialiased">
+    <div id="root"></div>
+    <script type="module">
+      import React from 'react';
+      import ReactDOM from 'react-dom/client';
+
+      const { useState, useEffect, useMemo, useCallback, useRef } = React;
+
+      // Data from services/vocabulary.ts
+      const vocabularyData = [
+        {
+          title: "1. School – Trường học (Lớp 5)",
+          words: [
+            { english: "subject", vietnamese: "môn học", englishExample: "English is my favourite subject because it's fun.", vietnameseExample: "Tiếng Anh là môn học yêu thích của tôi vì nó vui." },
+            { english: "uniform", vietnamese: "đồng phục", englishExample: "We wear our school uniform every Monday.", vietnameseExample: "Chúng tôi mặc đồng phục vào mỗi thứ Hai." },
+            { english: "playground", vietnamese: "sân chơi", englishExample: "We usually play games in the playground after lunch.", vietnameseExample: "Chúng tôi thường chơi ở sân trường sau bữa trưa." },
+            { english: "classroom", vietnamese: "lớp học", englishExample: "There are twenty desks in my classroom.", vietnameseExample: "Có hai mươi cái bàn trong lớp học của tôi." },
+            { english: "timetable", vietnamese: "thời khóa biểu", englishExample: "I always check my timetable in the morning.", vietnameseExample: "Tôi luôn kiểm tra thời khóa biểu vào buổi sáng." },
+            { english: "break time", vietnamese: "giờ ra chơi", englishExample: "We talk and eat snacks at break time.", vietnameseExample: "Chúng tôi nói chuyện và ăn nhẹ vào giờ ra chơi." },
+            { english: "library", vietnamese: "thư viện", englishExample: "I often borrow storybooks from the library.", vietnameseExample: "Tôi thường mượn truyện từ thư viện." },
+            { english: "pencil case", vietnamese: "hộp bút", englishExample: "My pencil case is full of colourful pens.", vietnameseExample: "Hộp bút của tôi đầy bút màu." },
+            { english: "head teacher", vietnamese: "hiệu trưởng", englishExample: "Our head teacher is very kind and funny.", vietnameseExample: "Hiệu trưởng của chúng tôi rất tốt bụng và vui tính." },
+            { english: "school trip", vietnamese: "chuyến đi tham quan", englishExample: "We will have a school trip next month.", vietnameseExample: "Tháng sau chúng tôi sẽ có chuyến đi tham quan của trường." }
+          ]
+        },
+        {
+          title: "2. Family – Gia đình (Lớp 5)",
+          words: [
+            { english: "cousin", vietnamese: "anh họ", englishExample: "My cousin lives in Ho Chi Minh City.", vietnameseExample: "Anh họ tôi sống ở TP.HCM." },
+            { english: "grandparents", vietnamese: "ông bà", englishExample: "I visit my grandparents every weekend.", vietnameseExample: "Tôi thăm ông bà mỗi cuối tuần." },
+            { english: "uncle", vietnamese: "chú", englishExample: "My uncle teaches Math at a high school.", vietnameseExample: "Chú tôi dạy Toán ở trường cấp 3." },
+            { english: "aunt", vietnamese: "cô", englishExample: "My aunt can cook very well.", vietnameseExample: "Cô tôi nấu ăn rất ngon." },
+            { english: "parents", vietnamese: "bố mẹ", englishExample: "My parents work in a hospital.", vietnameseExample: "Bố mẹ tôi làm việc trong bệnh viện." },
+            { english: "family dinner", vietnamese: "bữa tối gia đình", englishExample: "We always have a big family dinner on Sunday.", vietnameseExample: "Chúng tôi luôn có bữa tối gia đình lớn vào Chủ nhật." },
+            { english: "birthday party", vietnamese: "tiệc sinh nhật", englishExample: "My little brother's birthday party is next week.", vietnameseExample: "Sinh nhật của em trai tôi là vào tuần tới." },
+            { english: "help", vietnamese: "giúp đỡ", englishExample: "I often help my mom wash the dishes after meals.", vietnameseExample: "Tôi thường giúp mẹ rửa bát sau bữa ăn." },
+            { english: "love", vietnamese: "yêu thương", englishExample: "My family loves me very much.", vietnameseExample: "Gia đình tôi rất yêu thương tôi." },
+            { english: "together", vietnamese: "cùng nhau", englishExample: "We like watching TV together in the evening.", vietnameseExample: "Chúng tôi thích xem TV cùng nhau vào buổi tối." }
+          ]
+        },
+        {
+          title: "3. Food & Drinks – Thức ăn & đồ uống (Lớp 5)",
+          words: [
+            { english: "breakfast", vietnamese: "bữa sáng", englishExample: "I usually eat bread and eggs for breakfast.", vietnameseExample: "Tôi thường ăn bánh mì và trứng vào bữa sáng." },
+            { english: "lunchbox", vietnamese: "hộp cơm", englishExample: "I bring my lunchbox to school every day.", vietnameseExample: "Tôi mang hộp cơm đến trường mỗi ngày." },
+            { english: "noodle", vietnamese: "mì", englishExample: "We like eating noodles because they're tasty.", vietnameseExample: "Chúng tôi thích ăn mì vì nó ngon." },
+            { english: "salad", vietnamese: "salad", englishExample: "My mom makes a fresh salad for dinner.", vietnameseExample: "Mẹ tôi làm món salad tươi cho bữa tối." },
+            { english: "juice", vietnamese: "nước ép", englishExample: "I drink orange juice every morning.", vietnameseExample: "Tôi uống nước cam mỗi sáng." },
+            { english: "sandwich", vietnamese: "bánh mì kẹp", englishExample: "He eats a sandwich during break time.", vietnameseExample: "Cậu ấy ăn bánh mì kẹp vào giờ ra chơi." },
+            { english: "fish", vietnamese: "cá", englishExample: "We often eat fish because it's healthy.", vietnameseExample: "Chúng tôi thường ăn cá vì nó tốt cho sức khỏe." },
+            { english: "vegetable", vietnamese: "rau", englishExample: "Vegetables are good for our body.", vietnameseExample: "Rau rất tốt cho cơ thể chúng ta." },
+            { english: "dessert", vietnamese: "món tráng miệng", englishExample: "Ice cream is my favourite dessert.", vietnameseExample: "Kem là món tráng miệng yêu thích của tôi." },
+            { english: "hungry", vietnamese: "đói", englishExample: "I'm very hungry after PE class.", vietnameseExample: "Tôi rất đói sau giờ Thể dục." }
+          ]
+        },
+        {
+          title: "4. Daily Activities – Hoạt động hằng ngày (Lớp 5)",
+          words: [
+            { english: "get up", vietnamese: "thức dậy", englishExample: "I get up early to catch the school bus.", vietnameseExample: "Tôi dậy sớm để bắt xe buýt đến trường." },
+            { english: "brush teeth", vietnamese: "đánh răng", englishExample: "I brush my teeth after breakfast.", vietnameseExample: "Tôi đánh răng sau bữa sáng." },
+            { english: "go to school", vietnamese: "đi học", englishExample: "I go to school with my best friend.", vietnameseExample: "Tôi đi học cùng bạn thân." },
+            { english: "have lunch", vietnamese: "ăn trưa", englishExample: "We have lunch in the canteen.", vietnameseExample: "Chúng tôi ăn trưa trong căn-tin." },
+            { english: "do homework", vietnamese: "làm bài tập", englishExample: "I always do my homework before dinner.", vietnameseExample: "Tôi luôn làm bài tập trước bữa tối." },
+            { english: "watch TV", vietnamese: "xem TV", englishExample: "My family watches TV together after dinner.", vietnameseExample: "Gia đình tôi xem TV cùng nhau sau bữa tối." },
+            { english: "read books", vietnamese: "đọc sách", englishExample: "I read English books every evening.", vietnameseExample: "Tôi đọc sách tiếng Anh mỗi tối." },
+            { english: "play games", vietnamese: "chơi game", englishExample: "I play games online with my friends.", vietnameseExample: "Tôi chơi trò chơi trực tuyến với bạn bè." },
+            { english: "go to bed", vietnamese: "đi ngủ", englishExample: "I go to bed at half past nine.", vietnameseExample: "Tôi đi ngủ lúc 9 giờ rưỡi." },
+            { english: "help parents", vietnamese: "giúp bố mẹ", englishExample: "I help my parents water the plants.", vietnameseExample: "Tôi giúp bố mẹ tưới cây." }
+          ]
+        },
+        {
+          title: "5. Animals – Động vật (Lớp 5)",
+          words: [
+            { english: "elephant", vietnamese: "con voi", englishExample: "The elephant is the largest land animal.", vietnameseExample: "Con voi là động vật lớn nhất trên cạn." },
+            { english: "monkey", vietnamese: "con khỉ", englishExample: "Monkeys like eating bananas.", vietnameseExample: "Khỉ thích ăn chuối." },
+            { english: "parrot", vietnamese: "con vẹt", englishExample: "The parrot can speak some words.", vietnameseExample: "Con vẹt có thể nói vài từ." },
+            { english: "turtle", vietnamese: "con rùa", englishExample: "The turtle moves very slowly.", vietnameseExample: "Con rùa di chuyển rất chậm." },
+            { english: "dolphin", vietnamese: "cá heo", englishExample: "Dolphins are friendly sea animals.", vietnameseExample: "Cá heo là loài động vật biển thân thiện." },
+            { english: "rabbit", vietnamese: "con thỏ", englishExample: "The rabbit runs fast and has long ears.", vietnameseExample: "Con thỏ chạy nhanh và có tai dài." },
+            { english: "tiger", vietnamese: "con hổ", englishExample: "The tiger lives in the jungle.", vietnameseExample: "Con hổ sống trong rừng." },
+            { english: "chicken", vietnamese: "con gà", englishExample: "We keep chickens in the backyard.", vietnameseExample: "Chúng tôi nuôi gà ở sân sau." },
+            { english: "duck", vietnamese: "con vịt", englishExample: "Ducks can swim but they can't fly high.", vietnameseExample: "Vịt có thể bơi nhưng không bay cao được." },
+            { english: "dog", vietnamese: "con chó", englishExample: "My dog waits for me after school.", vietnameseExample: "Con chó của tôi đợi tôi sau giờ học." }
+          ]
+        },
+        {
+          title: "6. Weather – Thời tiết (Lớp 5)",
+          words: [
+            { english: "sunny", vietnamese: "nắng", englishExample: "It's sunny, so we can play football outside.", vietnameseExample: "Trời nắng nên chúng tôi có thể chơi bóng ở ngoài." },
+            { english: "rainy", vietnamese: "mưa", englishExample: "It's rainy today, don't forget your umbrella.", vietnameseExample: "Hôm nay trời mưa, đừng quên mang ô nhé." },
+            { english: "cloudy", vietnamese: "nhiều mây", englishExample: "It's cloudy but not cold.", vietnameseExample: "Trời nhiều mây nhưng không lạnh." },
+            { english: "windy", vietnamese: "gió", englishExample: "The windy weather makes flying kites fun.", vietnameseExample: "Trời gió khiến việc thả diều thật vui." },
+            { english: "hot", vietnamese: "nóng", englishExample: "It's too hot to go out this afternoon.", vietnameseExample: "Chiều nay nóng quá để ra ngoài." },
+            { english: "cold", vietnamese: "lạnh", englishExample: "I wear my coat because it's cold.", vietnameseExample: "Tôi mặc áo khoác vì trời lạnh." },
+            { english: "snow", vietnamese: "tuyết", englishExample: "It sometimes snows in winter in some countries.", vietnameseExample: "Ở một số nước, mùa đông đôi khi có tuyết." },
+            { english: "storm", vietnamese: "bão", englishExample: "The storm last night was very strong.", vietnameseExample: "Cơn bão tối qua rất mạnh." },
+            { english: "weather", vietnamese: "thời tiết", englishExample: "The weather is nice today.", vietnameseExample: "Thời tiết hôm nay thật đẹp." },
+            { english: "season", vietnamese: "mùa", englishExample: "My favourite season is summer.", vietnameseExample: "Mùa yêu thích của tôi là mùa hè." }
+          ]
+        },
+        {
+          title: "7. Hobbies – Sở thích (Lớp 5)",
+          words: [
+            { english: "hobby", vietnamese: "sở thích", englishExample: "My hobby is collecting stamps.", vietnameseExample: "Sở thích của tôi là sưu tập tem." },
+            { english: "collect", vietnamese: "sưu tập", englishExample: "I collect old coins from different countries.", vietnameseExample: "Tôi sưu tập tiền xu cũ từ nhiều quốc gia." },
+            { english: "draw", vietnamese: "vẽ", englishExample: "I draw pictures when I have free time.", vietnameseExample: "Tôi vẽ tranh khi có thời gian rảnh." },
+            { english: "sing", vietnamese: "hát", englishExample: "I like to sing English songs.", vietnameseExample: "Tôi thích hát những bài hát tiếng Anh." },
+            { english: "dance", vietnamese: "nhảy", englishExample: "My sister can dance very well.", vietnameseExample: "Em gái tôi nhảy rất giỏi." },
+            { english: "read", vietnamese: "đọc", englishExample: "I often read stories before bed.", vietnameseExample: "Tôi thường đọc truyện trước khi ngủ." },
+            { english: "listen to music", vietnamese: "nghe nhạc", englishExample: "I listen to music while doing homework.", vietnameseExample: "Tôi nghe nhạc khi làm bài tập." },
+            { english: "play chess", vietnamese: "chơi cờ vua", englishExample: "My father teaches me how to play chess.", vietnameseExample: "Bố tôi dạy tôi chơi cờ vua." },
+            { english: "watch cartoons", vietnamese: "xem phim hoạt hình", englishExample: "I watch cartoons every Sunday morning.", vietnameseExample: "Tôi xem phim hoạt hình vào sáng Chủ nhật." },
+            { english: "cook", vietnamese: "nấu ăn", englishExample: "I sometimes cook simple dishes for my family.", vietnameseExample: "Tôi thỉnh thoảng nấu vài món đơn giản cho gia đình." }
+          ]
+        },
+        {
+          title: "8. Clothes – Quần áo (Lớp 5)",
+          words: [
+            { english: "T-shirt", vietnamese: "áo thun", englishExample: "I wear a blue T-shirt to school.", vietnameseExample: "Tôi mặc áo thun xanh đến trường." },
+            { english: "trousers", vietnamese: "quần dài", englishExample: "My trousers are too long for me.", vietnameseExample: "Quần của tôi dài quá." },
+            { english: "skirt", vietnamese: "váy", englishExample: "My sister wears a pink skirt on her birthday.", vietnameseExample: "Em gái tôi mặc váy hồng vào sinh nhật." },
+            { english: "coat", vietnamese: "áo khoác", englishExample: "I wear a warm coat in winter.", vietnameseExample: "Tôi mặc áo khoác ấm vào mùa đông." },
+            { english: "hat", vietnamese: "mũ", englishExample: "This hat is new and beautiful.", vietnameseExample: "Cái mũ này mới và đẹp." },
+            { english: "shoes", vietnamese: "giày", englishExample: "I clean my shoes every morning.", vietnameseExample: "Tôi lau giày mỗi sáng." },
+            { english: "socks", vietnamese: "tất", englishExample: "I can't find my socks.", vietnameseExample: "Tôi không tìm thấy đôi tất của mình." },
+            { english: "scarf", vietnamese: "khăn quàng", englishExample: "She has a red scarf around her neck.", vietnameseExample: "Cô ấy có chiếc khăn đỏ quàng cổ." },
+            { english: "uniform", vietnamese: "đồng phục", englishExample: "We must wear our school uniform.", vietnameseExample: "Chúng tôi phải mặc đồng phục trường." },
+            { english: "belt", vietnamese: "thắt lưng", englishExample: "My belt is black and leather.", vietnameseExample: "Thắt lưng của tôi màu đen và bằng da." }
+          ]
+        },
+        {
+          title: "9. Places – Địa điểm (Lớp 5)",
+          words: [
+            { english: "park", vietnamese: "công viên", englishExample: "We often go to the park to play badminton.", vietnameseExample: "Chúng tôi thường ra công viên chơi cầu lông." },
+            { english: "zoo", vietnamese: "sở thú", englishExample: "There are many wild animals in the zoo.", vietnameseExample: "Có nhiều loài động vật hoang dã trong sở thú." },
+            { english: "post office", vietnamese: "bưu điện", englishExample: "I send a letter at the post office.", vietnameseExample: "Tôi gửi thư ở bưu điện." },
+            { english: "library", vietnamese: "thư viện", englishExample: "I borrow books from the school library.", vietnameseExample: "Tôi mượn sách từ thư viện trường." },
+            { english: "hospital", vietnamese: "bệnh viện", englishExample: "My mother works in a big hospital.", vietnameseExample: "Mẹ tôi làm việc trong một bệnh viện lớn." },
+            { english: "restaurant", vietnamese: "nhà hàng", englishExample: "We have dinner at a Japanese restaurant.", vietnameseExample: "Chúng tôi ăn tối ở nhà hàng Nhật." },
+            { english: "supermarket", vietnamese: "siêu thị", englishExample: "My dad buys food at the supermarket.", vietnameseExample: "Bố tôi mua thực phẩm ở siêu thị." },
+            { english: "museum", vietnamese: "bảo tàng", englishExample: "We visit the History Museum on Saturday.", vietnameseExample: "Chúng tôi thăm Bảo tàng Lịch sử vào thứ Bảy." },
+            { english: "cinema", vietnamese: "rạp chiếu phim", englishExample: "Let's go to the cinema this weekend.", vietnameseExample: "Hãy đi xem phim cuối tuần này nhé." },
+            { english: "stadium", vietnamese: "sân vận động", englishExample: "The football match is at the city stadium.", vietnameseExample: "Trận bóng đá diễn ra ở sân vận động thành phố." }
+          ]
+        },
+        {
+          title: "10. Feelings – Cảm xúc (Lớp 5)",
+          words: [
+            { english: "happy", vietnamese: "hạnh phúc", englishExample: "I'm happy when I play with my friends.", vietnameseExample: "Tôi hạnh phúc khi chơi với bạn bè." },
+            { english: "sad", vietnamese: "buồn", englishExample: "She feels sad because she lost her toy.", vietnameseExample: "Cô ấy buồn vì làm mất đồ chơi." },
+            { english: "tired", vietnamese: "mệt", englishExample: "I feel tired after running.", vietnameseExample: "Tôi thấy mệt sau khi chạy." },
+            { english: "excited", vietnamese: "háo hức", englishExample: "We're excited about the school trip.", vietnameseExample: "Chúng tôi háo hức về chuyến đi học." },
+            { english: "worried", vietnamese: "lo lắng", englishExample: "He is worried about the test tomorrow.", vietnameseExample: "Cậu ấy lo lắng về bài kiểm tra ngày mai." },
+            { english: "angry", vietnamese: "tức giận", englishExample: "Mom is angry because we didn't clean the room.", vietnameseExample: "Mẹ tức giận vì chúng tôi không dọn phòng." },
+            { english: "proud", vietnamese: "tự hào", englishExample: "I'm proud of my school.", vietnameseExample: "Tôi tự hào về trường của mình." },
+            { english: "bored", vietnamese: "chán", englishExample: "I get bored when I do nothing.", vietnameseExample: "Tôi thấy chán khi chẳng làm gì cả." },
+            { english: "surprised", vietnamese: "ngạc nhiên", englishExample: "I was surprised to see my old teacher.", vietnameseExample: "Tôi ngạc nhiên khi gặp lại cô giáo cũ." },
+            { english: "scared", vietnamese: "sợ hãi", englishExample: "The little boy is scared of the dark.", vietnameseExample: "Cậu bé sợ bóng tối." }
+          ]
+        },
+        {
+          title: "11. Jobs – Nghề nghiệp (Lớp 5)",
+          words: [
+            { english: "teacher", vietnamese: "giáo viên", englishExample: "My teacher helps me learn English every day.", vietnameseExample: "Cô giáo giúp tôi học tiếng Anh mỗi ngày." },
+            { english: "doctor", vietnamese: "bác sĩ", englishExample: "The doctor takes care of sick people.", vietnameseExample: "Bác sĩ chăm sóc người bệnh." },
+            { english: "nurse", vietnamese: "y tá", englishExample: "My aunt is a nurse at the city hospital.", vietnameseExample: "Cô tôi là y tá ở bệnh viện thành phố." },
+            { english: "farmer", vietnamese: "nông dân", englishExample: "Farmers work hard in the fields.", vietnameseExample: "Những người nông dân làm việc chăm chỉ trên đồng ruộng." },
+            { english: "engineer", vietnamese: "kỹ sư", englishExample: "My father is an engineer. He builds bridges.", vietnameseExample: "Bố tôi là kỹ sư. Ông xây cầu." },
+            { english: "driver", vietnamese: "tài xế", englishExample: "The driver takes students to school safely.", vietnameseExample: "Tài xế đưa học sinh đến trường an toàn." },
+            { english: "singer", vietnamese: "ca sĩ", englishExample: "My sister wants to be a singer in the future.", vietnameseExample: "Em gái tôi muốn trở thành ca sĩ trong tương lai." },
+            { english: "worker", vietnamese: "công nhân", englishExample: "My uncle is a worker in a car factory.", vietnameseExample: "Chú tôi là công nhân trong nhà máy ô tô." },
+            { english: "police officer", vietnamese: "cảnh sát", englishExample: "The police officer keeps our city safe.", vietnameseExample: "Cảnh sát giữ cho thành phố của chúng ta an toàn." },
+            { english: "cook", vietnamese: "đầu bếp", englishExample: "The cook prepares delicious meals for everyone.", vietnameseExample: "Đầu bếp chuẩn bị những món ăn ngon cho mọi người." }
+          ]
+        },
+        {
+          title: "12. Hometown – Quê hương (Lớp 5)",
+          words: [
+            { english: "hometown", vietnamese: "quê hương", englishExample: "My hometown is peaceful and beautiful.", vietnameseExample: "Quê hương của tôi yên bình và đẹp." },
+            { english: "village", vietnamese: "ngôi làng", englishExample: "My grandparents live in a small village.", vietnameseExample: "Ông bà tôi sống ở một ngôi làng nhỏ." },
+            { english: "city", vietnamese: "thành phố", englishExample: "Hanoi is a big and busy city.", vietnameseExample: "Hà Nội là một thành phố lớn và nhộn nhịp." },
+            { english: "street", vietnamese: "đường phố", englishExample: "There are many shops on my street.", vietnameseExample: "Có nhiều cửa hàng trên phố của tôi." },
+            { english: "river", vietnamese: "con sông", englishExample: "A river flows through my hometown.", vietnameseExample: "Một con sông chảy qua quê tôi." },
+            { english: "bridge", vietnamese: "cây cầu", englishExample: "There's a new bridge near my house.", vietnameseExample: "Có một cây cầu mới gần nhà tôi." },
+            { english: "market", vietnamese: "chợ", englishExample: "My mom buys vegetables at the local market.", vietnameseExample: "Mẹ tôi mua rau ở chợ địa phương." },
+            { english: "building", vietnamese: "tòa nhà", englishExample: "Many tall buildings are in the city center.", vietnameseExample: "Nhiều tòa nhà cao nằm ở trung tâm thành phố." },
+            { english: "neighbor", vietnamese: "hàng xóm", englishExample: "Our neighbors are very friendly.", vietnameseExample: "Hàng xóm của chúng tôi rất thân thiện." },
+            { english: "quiet", vietnamese: "yên tĩnh", englishExample: "The streets are quiet at night.", vietnameseExample: "Đường phố yên tĩnh vào ban đêm." }
+          ]
+        },
+        {
+          title: "13. Transport – Phương tiện giao thông (Lớp 5)",
+          words: [
+            { english: "car", vietnamese: "ô tô", englishExample: "My dad drives a red car.", vietnameseExample: "Bố tôi lái một chiếc ô tô màu đỏ." },
+            { english: "motorbike", vietnamese: "xe máy", englishExample: "People often go to work by motorbike in Vietnam.", vietnameseExample: "Ở Việt Nam, người ta thường đi làm bằng xe máy." },
+            { english: "bicycle", vietnamese: "xe đạp", englishExample: "I ride my bicycle to school every morning.", vietnameseExample: "Tôi đạp xe đến trường mỗi sáng." },
+            { english: "bus", vietnamese: "xe buýt", englishExample: "The school bus comes at 7 o'clock.", vietnameseExample: "Xe buýt trường đến lúc 7 giờ." },
+            { english: "train", vietnamese: "tàu hỏa", englishExample: "We take the train to visit my uncle.", vietnameseExample: "Chúng tôi đi tàu để thăm chú." },
+            { english: "plane", vietnamese: "máy bay", englishExample: "The plane flies high in the sky.", vietnameseExample: "Máy bay bay cao trên bầu trời." },
+            { english: "boat", vietnamese: "thuyền", englishExample: "They travel by boat along the river.", vietnameseExample: "Họ đi bằng thuyền dọc theo sông." },
+            { english: "taxi", vietnamese: "taxi", englishExample: "We call a taxi to go to the airport.", vietnameseExample: "Chúng tôi gọi taxi để đến sân bay." },
+            { english: "helmet", vietnamese: "mũ bảo hiểm", englishExample: "You must wear a helmet when you ride a bike.", vietnameseExample: "Bạn phải đội mũ bảo hiểm khi đi xe đạp." },
+            { english: "traffic", vietnamese: "giao thông", englishExample: "There's heavy traffic in the morning.", vietnameseExample: "Buổi sáng có nhiều xe cộ đông đúc." }
+          ]
+        },
+        {
+          title: "14. Festivals – Lễ hội (Lớp 5)",
+          words: [
+            { english: "festival", vietnamese: "lễ hội", englishExample: "We have many traditional festivals in Vietnam.", vietnameseExample: "Ở Việt Nam có nhiều lễ hội truyền thống." },
+            { english: "Tet", vietnamese: "Tết", englishExample: "We visit relatives and get lucky money at Tet.", vietnameseExample: "Chúng tôi thăm họ hàng và nhận lì xì vào Tết." },
+            { english: "Mid-Autumn", vietnamese: "Trung Thu", englishExample: "We eat mooncakes during the Mid-Autumn Festival.", vietnameseExample: "Chúng tôi ăn bánh trung thu trong Tết Trung Thu." },
+            { english: "lantern", vietnamese: "đèn lồng", englishExample: "Children carry colorful lanterns at night.", vietnameseExample: "Trẻ em cầm đèn lồng nhiều màu vào buổi tối." },
+            { english: "firework", vietnamese: "pháo hoa", englishExample: "We watch fireworks on New Year's Eve.", vietnameseExample: "Chúng tôi xem pháo hoa vào đêm giao thừa." },
+            { english: "dragon dance", vietnamese: "múa lân", englishExample: "The dragon dance is exciting and beautiful.", vietnameseExample: "Múa lân thật sôi động và đẹp mắt." },
+            { english: "parade", vietnamese: "diễu hành", englishExample: "There's a big parade in the city center.", vietnameseExample: "Có một cuộc diễu hành lớn ở trung tâm thành phố." },
+            { english: "gift", vietnamese: "quà", englishExample: "I give gifts to my friends at Christmas.", vietnameseExample: "Tôi tặng quà cho bạn vào Giáng Sinh." },
+            { english: "celebrate", vietnamese: "kỷ niệm", englishExample: "We celebrate our Independence Day in September.", vietnameseExample: "Chúng tôi kỷ niệm Ngày Độc lập vào tháng 9." },
+            { english: "song", vietnamese: "bài hát", englishExample: "People sing happy songs during festivals.", vietnameseExample: "Mọi người hát những bài hát vui trong lễ hội." }
+          ]
+        },
+        {
+          title: "15. Time & Numbers – Thời gian & Số đếm (Lớp 5)",
+          words: [
+            { english: "o'clock", vietnamese: "giờ đúng", englishExample: "I get up at six o'clock every day.", vietnameseExample: "Tôi dậy lúc sáu giờ mỗi ngày." },
+            { english: "minute", vietnamese: "phút", englishExample: "There are sixty minutes in an hour.", vietnameseExample: "Có sáu mươi phút trong một giờ." },
+            { english: "hour", vietnamese: "giờ", englishExample: "We study English for one hour.", vietnameseExample: "Chúng tôi học tiếng Anh trong một giờ." },
+            { english: "day", vietnamese: "ngày", englishExample: "Today is Wednesday.", vietnameseExample: "Hôm nay là thứ Tư." },
+            { english: "week", vietnamese: "tuần", englishExample: "There are seven days in a week.", vietnameseExample: "Một tuần có bảy ngày." },
+            { english: "month", vietnamese: "tháng", englishExample: "My birthday is in June.", vietnameseExample: "Sinh nhật tôi vào tháng Sáu." },
+            { english: "year", vietnamese: "năm", englishExample: "A year has twelve months.", vietnameseExample: "Một năm có mười hai tháng." },
+            { english: "number", vietnamese: "con số", englishExample: "Can you count these numbers?", vietnameseExample: "Bạn có thể đếm những con số này không?" },
+            { english: "date", vietnamese: "ngày", englishExample: "What's the date today?", vietnameseExample: "Hôm nay là ngày bao nhiêu?" },
+            { english: "calendar", vietnamese: "lịch", englishExample: "The calendar is on the wall.", vietnameseExample: "Lịch treo trên tường." }
+          ]
+        },
+        {
+          title: "16. Sports – Thể thao (Lớp 5)",
+          words: [
+            { english: "sport", vietnamese: "thể thao", englishExample: "My favourite sport is badminton.", vietnameseExample: "Môn thể thao yêu thích của tôi là cầu lông." },
+            { english: "football", vietnamese: "bóng đá", englishExample: "We play football after school every afternoon.", vietnameseExample: "Chúng tôi chơi bóng đá sau giờ học mỗi chiều." },
+            { english: "basketball", vietnamese: "bóng rổ", englishExample: "I can throw the basketball very high.", vietnameseExample: "Tôi có thể ném bóng rổ rất cao." },
+            { english: "swimming", vietnamese: "bơi lội", englishExample: "Swimming helps us stay healthy.", vietnameseExample: "Bơi giúp chúng ta khỏe mạnh." },
+            { english: "running", vietnamese: "chạy", englishExample: "She is good at running fast.", vietnameseExample: "Cô ấy giỏi chạy nhanh." },
+            { english: "cycling", vietnamese: "đạp xe", englishExample: "He goes cycling around the lake every weekend.", vietnameseExample: "Cậu ấy đạp xe quanh hồ mỗi cuối tuần." },
+            { english: "tennis", vietnamese: "quần vợt", englishExample: "My brother learns to play tennis at a club.", vietnameseExample: "Anh tôi học chơi quần vợt ở câu lạc bộ." },
+            { english: "table tennis", vietnamese: "bóng bàn", englishExample: "We play table tennis in the school gym.", vietnameseExample: "Chúng tôi chơi bóng bàn trong phòng thể dục." },
+            { english: "skipping", vietnamese: "nhảy dây", englishExample: "The girls enjoy skipping in the yard.", vietnameseExample: "Các bạn gái thích nhảy dây ở sân." },
+            { english: "team", vietnamese: "đội", englishExample: "Our football team will join a big match.", vietnameseExample: "Đội bóng của chúng tôi sẽ tham gia một trận lớn." }
+          ]
+        },
+        {
+          title: "17. Body & Health – Cơ thể & Sức khỏe (Lớp 5)",
+          words: [
+            { english: "head", vietnamese: "đầu", englishExample: "I have a small head and short hair.", vietnameseExample: "Tôi có cái đầu nhỏ và tóc ngắn." },
+            { english: "hand", vietnamese: "bàn tay", englishExample: "Wash your hands before you eat.", vietnameseExample: "Rửa tay trước khi ăn nhé." },
+            { english: "leg", vietnamese: "chân", englishExample: "My leg hurts because I ran too fast.", vietnameseExample: "Chân tôi đau vì tôi chạy quá nhanh." },
+            { english: "eye", vietnamese: "mắt", englishExample: "I can see very well with my eyes.", vietnameseExample: "Tôi nhìn rất rõ bằng đôi mắt của mình." },
+            { english: "ear", vietnamese: "tai", englishExample: "My ears are small but I can hear clearly.", vietnameseExample: "Tai tôi nhỏ nhưng nghe rất rõ." },
+            { english: "tooth", vietnamese: "răng", englishExample: "I brush my teeth twice a day.", vietnameseExample: "Tôi đánh răng hai lần mỗi ngày." },
+            { english: "healthy", vietnamese: "khỏe mạnh", englishExample: "We should eat vegetables to stay healthy.", vietnameseExample: "Chúng ta nên ăn rau để khỏe mạnh." },
+            { english: "sick", vietnamese: "ốm", englishExample: "I can't go to school because I'm sick.", vietnameseExample: "Tôi không thể đi học vì tôi bị ốm." },
+            { english: "medicine", vietnamese: "thuốc", englishExample: "The doctor gives me some medicine.", vietnameseExample: "Bác sĩ cho tôi ít thuốc." },
+            { english: "exercise", vietnamese: "tập thể dục", englishExample: "Morning exercise makes me feel strong.", vietnameseExample: "Tập thể dục buổi sáng khiến tôi thấy khỏe hơn." }
+          ]
+        },
+        {
+          title: "18. House – Ngôi nhà (Lớp 5)",
+          words: [
+            { english: "living room", vietnamese: "phòng khách", englishExample: "We watch TV in the living room.", vietnameseExample: "Chúng tôi xem TV trong phòng khách." },
+            { english: "kitchen", vietnamese: "nhà bếp", englishExample: "My mom is cooking in the kitchen.", vietnameseExample: "Mẹ tôi đang nấu ăn trong bếp." },
+            { english: "bedroom", vietnamese: "phòng ngủ", englishExample: "I sleep in my own bedroom.", vietnameseExample: "Tôi ngủ trong phòng riêng của mình." },
+            { english: "bathroom", vietnamese: "phòng tắm", englishExample: "The bathroom is next to my bedroom.", vietnameseExample: "Phòng tắm ở cạnh phòng ngủ của tôi." },
+            { english: "garden", vietnamese: "vườn", englishExample: "There are many flowers in our garden.", vietnameseExample: "Có nhiều hoa trong vườn nhà tôi." },
+            { english: "window", vietnamese: "cửa sổ", englishExample: "Please open the window, it's hot here.", vietnameseExample: "Làm ơn mở cửa sổ, ở đây nóng quá." },
+            { english: "door", vietnamese: "cửa ra vào", englishExample: "The door is painted blue.", vietnameseExample: "Cánh cửa được sơn màu xanh." },
+            { english: "floor", vietnamese: "sàn nhà", englishExample: "Our floor is clean and shiny.", vietnameseExample: "Sàn nhà của chúng tôi sạch và bóng." },
+            { english: "furniture", vietnamese: "đồ nội thất", englishExample: "The furniture in my house is modern.", vietnameseExample: "Đồ nội thất trong nhà tôi hiện đại." },
+            { english: "roof", vietnamese: "mái nhà", englishExample: "The roof of our house is red.", vietnameseExample: "Mái nhà của chúng tôi màu đỏ." }
+          ]
+        },
+        {
+          title: "19. Nature – Thiên nhiên (Lớp 5)",
+          words: [
+            { english: "mountain", vietnamese: "núi", englishExample: "We climbed a high mountain last summer.", vietnameseExample: "Mùa hè trước chúng tôi leo một ngọn núi cao." },
+            { english: "river", vietnamese: "sông", englishExample: "There's a long river behind my school.", vietnameseExample: "Có một con sông dài phía sau trường tôi." },
+            { english: "sea", vietnamese: "biển", englishExample: "The sea is blue and beautiful.", vietnameseExample: "Biển xanh và đẹp." },
+            { english: "tree", vietnamese: "cây", englishExample: "Birds build their nests in tall trees.", vietnameseExample: "Chim làm tổ trên những cây cao." },
+            { english: "flower", vietnamese: "hoa", englishExample: "These flowers smell very nice.", vietnameseExample: "Những bông hoa này rất thơm." },
+            { english: "forest", vietnamese: "rừng", englishExample: "The forest is full of green plants.", vietnameseExample: "Khu rừng đầy cây xanh." },
+            { english: "rain", vietnamese: "mưa", englishExample: "The rain is falling heavily outside.", vietnameseExample: "Trời đang mưa to ngoài kia." },
+            { english: "sun", vietnamese: "mặt trời", englishExample: "The sun rises in the east.", vietnameseExample: "Mặt trời mọc ở hướng đông." },
+            { english: "cloud", vietnamese: "mây", englishExample: "There are dark clouds in the sky.", vietnameseExample: "Có những đám mây đen trên trời." },
+            { english: "sky", vietnamese: "bầu trời", englishExample: "The sky looks beautiful in the evening.", vietnameseExample: "Bầu trời buổi tối trông thật đẹp." }
+          ]
+        },
+        {
+          title: "20. School Subjects – Môn học (Lớp 5)",
+          words: [
+            { english: "Maths", vietnamese: "Toán", englishExample: "I like Maths because I enjoy solving problems.", vietnameseExample: "Tôi thích Toán vì tôi thích giải bài tập." },
+            { english: "English", vietnamese: "Tiếng Anh", englishExample: "We learn to speak English every day.", vietnameseExample: "Chúng tôi học nói tiếng Anh mỗi ngày." },
+            { english: "Science", vietnamese: "Khoa học", englishExample: "We do many experiments in Science class.", vietnameseExample: "Chúng tôi làm nhiều thí nghiệm trong giờ Khoa học." },
+            { english: "History", vietnamese: "Lịch sử", englishExample: "History helps us learn about the past.", vietnameseExample: "Môn Lịch sử giúp chúng ta hiểu về quá khứ." },
+            { english: "Geography", vietnamese: "Địa lý", englishExample: "I can name all the continents in Geography.", vietnameseExample: "Tôi có thể kể tên các châu lục trong môn Địa lý." },
+            { english: "Music", vietnamese: "Âm nhạc", englishExample: "I can play the guitar in Music class.", vietnameseExample: "Tôi có thể chơi đàn guitar trong giờ Âm nhạc." },
+            { english: "Art", vietnamese: "Mỹ thuật", englishExample: "We draw beautiful pictures in Art.", vietnameseExample: "Chúng tôi vẽ những bức tranh đẹp trong môn Mỹ thuật." },
+            { english: "PE (Physical Education)", vietnamese: "Thể dục", englishExample: "PE helps us stay strong and healthy.", vietnameseExample: "Môn Thể dục giúp chúng ta khỏe mạnh." },
+            { english: "IT (Information Technology)", vietnamese: "Tin học", englishExample: "We learn to use computers in IT class.", vietnameseExample: "Chúng tôi học dùng máy tính trong môn Tin học." },
+            { english: "Literature", vietnamese: "Ngữ văn", englishExample: "We read poems in Literature class.", vietnameseExample: "Chúng tôi đọc thơ trong môn Ngữ văn." }
+          ]
+        },
+        {
+          title: "21. Travel & Holidays – Du lịch & Kỳ nghỉ (Lớp 5)",
+          words: [
+            { english: "travel", vietnamese: "du lịch", englishExample: "My family loves to travel during the summer.", vietnameseExample: "Gia đình tôi thích đi du lịch vào mùa hè." },
+            { english: "trip", vietnamese: "chuyến đi", englishExample: "We had a great trip to Da Nang last year.", vietnameseExample: "Năm ngoái chúng tôi có chuyến đi tuyệt vời đến Đà Nẵng." },
+            { english: "journey", vietnamese: "hành trình", englishExample: "The journey to our village takes three hours.", vietnameseExample: "Chuyến đi đến làng của chúng tôi mất ba tiếng." },
+            { english: "beach", vietnamese: "bãi biển", englishExample: "We played volleyball on the beach.", vietnameseExample: "Chúng tôi chơi bóng chuyền trên bãi biển." },
+            { english: "mountain", vietnamese: "núi", englishExample: "They went climbing in the mountains.", vietnameseExample: "Họ đi leo núi." },
+            { english: "map", vietnamese: "bản đồ", englishExample: "Always bring a map when you travel.", vietnameseExample: "Luôn mang theo bản đồ khi đi du lịch." },
+            { english: "hotel", vietnamese: "khách sạn", englishExample: "We stayed at a small hotel near the sea.", vietnameseExample: "Chúng tôi ở một khách sạn nhỏ gần biển." },
+            { english: "tourist", vietnamese: "khách du lịch", englishExample: "There are many tourists in Ha Long Bay.", vietnameseExample: "Có nhiều khách du lịch ở Vịnh Hạ Long." },
+            { english: "camera", vietnamese: "máy ảnh", englishExample: "Don't forget to take your camera.", vietnameseExample: "Đừng quên mang theo máy ảnh nhé." },
+            { english: "souvenir", vietnamese: "quà lưu niệm", englishExample: "I bought some souvenirs for my friends.", vietnameseExample: "Tôi mua vài món quà lưu niệm cho bạn bè." }
+          ]
+        },
+        {
+          title: "22. Communication – Giao tiếp & Công nghệ (Lớp 5)",
+          words: [
+            { english: "phone", vietnamese: "điện thoại", englishExample: "I call my friends on the phone every evening.", vietnameseExample: "Tôi gọi điện cho bạn mỗi tối." },
+            { english: "message", vietnamese: "tin nhắn", englishExample: "She sent me a nice message yesterday.", vietnameseExample: "Hôm qua cô ấy gửi cho tôi một tin nhắn dễ thương." },
+            { english: "email", vietnamese: "email", englishExample: "I write emails to my teacher every week.", vietnameseExample: "Tôi viết email cho cô giáo mỗi tuần." },
+            { english: "computer", vietnamese: "máy tính", englishExample: "My dad works on the computer all day.", vietnameseExample: "Bố tôi làm việc trên máy tính cả ngày." },
+            { english: "internet", vietnamese: "internet", englishExample: "We use the internet to find information.", vietnameseExample: "Chúng tôi dùng Internet để tìm thông tin." },
+            { english: "video call", vietnamese: "gọi video", englishExample: "We had a video call with our cousins.", vietnameseExample: "Chúng tôi gọi video với anh chị họ." },
+            { english: "chat", vietnamese: "trò chuyện", englishExample: "I chat online with my classmates.", vietnameseExample: "Tôi trò chuyện trực tuyến với bạn cùng lớp." },
+            { english: "smartphone", vietnamese: "điện thoại thông minh", englishExample: "Smartphones are very useful these days.", vietnameseExample: "Điện thoại thông minh rất hữu ích ngày nay." },
+            { english: "screen", vietnamese: "màn hình", englishExample: "The screen of my tablet is broken.", vietnameseExample: "Màn hình máy tính bảng của tôi bị vỡ." },
+            { english: "app", vietnamese: "ứng dụng", englishExample: "I use a dictionary app to learn new words.", vietnameseExample: "Tôi dùng ứng dụng từ điển để học từ mới." }
+          ]
+        },
+        {
+          title: "23. Festivals 2 – Lễ hội (mở rộng)",
+          words: [
+            { english: "Christmas", vietnamese: "Giáng Sinh", englishExample: "We decorate the Christmas tree together.", vietnameseExample: "Chúng tôi trang trí cây Giáng Sinh cùng nhau." },
+            { english: "Easter", vietnamese: "Lễ Phục Sinh", englishExample: "People paint eggs at Easter.", vietnameseExample: "Mọi người sơn trứng vào lễ Phục Sinh." },
+            { english: "New Year", vietnamese: "Năm Mới", englishExample: "We watch fireworks on New Year's Eve.", vietnameseExample: "Chúng tôi xem pháo hoa vào đêm giao thừa." },
+            { english: "Thanksgiving", vietnamese: "Lễ Tạ Ơn", englishExample: "Families eat turkey on Thanksgiving Day.", vietnameseExample: "Các gia đình ăn gà tây vào Lễ Tạ Ơn." },
+            { english: "Independence Day", vietnamese: "Ngày Độc lập", englishExample: "People celebrate Independence Day with parades.", vietnameseExample: "Mọi người kỷ niệm Ngày Độc lập bằng diễu hành." },
+            { english: "song", vietnamese: "bài hát", englishExample: "They sing happy songs during the festival.", vietnameseExample: "Họ hát những bài hát vui trong lễ hội." },
+            { english: "traditional", vietnamese: "truyền thống", englishExample: "We wear traditional clothes on special days.", vietnameseExample: "Chúng tôi mặc trang phục truyền thống vào ngày đặc biệt." },
+            { english: "dance", vietnamese: "nhảy múa", englishExample: "Everyone dances happily at the festival.", vietnameseExample: "Mọi người nhảy múa vui vẻ trong lễ hội." },
+            { english: "parade", vietnamese: "diễu hành", englishExample: "There is a big parade in the capital city.", vietnameseExample: "Có một cuộc diễu hành lớn ở thủ đô." },
+            { english: "decorate", vietnamese: "trang trí", englishExample: "We decorate our house with flowers.", vietnameseExample: "Chúng tôi trang trí nhà bằng hoa." }
+          ]
+        },
+        {
+          title: "24. Feelings 2 – Cảm xúc (mở rộng)",
+          words: [
+            { english: "calm", vietnamese: "bình tĩnh", englishExample: "She always stays calm in difficult situations.", vietnameseExample: "Cô ấy luôn bình tĩnh trong tình huống khó khăn." },
+            { english: "proud", vietnamese: "tự hào", englishExample: "I'm proud of my classmates for winning the prize.", vietnameseExample: "Tôi tự hào vì các bạn cùng lớp giành giải." },
+            { english: "excited", vietnamese: "háo hức", englishExample: "We're excited about our school concert.", vietnameseExample: "Chúng tôi háo hức về buổi biểu diễn của trường." },
+            { english: "worried", vietnamese: "lo lắng", englishExample: "He feels worried because of the exam.", vietnameseExample: "Cậu ấy lo lắng vì kỳ thi." },
+            { english: "surprised", vietnamese: "ngạc nhiên", englishExample: "I was surprised to see my old friend.", vietnameseExample: "Tôi ngạc nhiên khi gặp lại bạn cũ." },
+            { english: "bored", vietnamese: "chán", englishExample: "I get bored when I have nothing to do.", vietnameseExample: "Tôi thấy chán khi không có gì làm." },
+            { english: "confident", vietnamese: "tự tin", englishExample: "She is confident when she speaks English.", vietnameseExample: "Cô ấy tự tin khi nói tiếng Anh." },
+            { english: "shy", vietnamese: "nhút nhát", englishExample: "The boy is too shy to talk to new friends.", vietnameseExample: "Cậu bé quá ngại để nói chuyện với bạn mới." },
+            { english: "nervous", vietnamese: "lo lắng", englishExample: "I'm nervous before the English test.", vietnameseExample: "Tôi lo lắng trước bài kiểm tra tiếng Anh." },
+            { english: "relaxed", vietnamese: "thư giãn", englishExample: "Listening to music makes me feel relaxed.", vietnameseExample: "Nghe nhạc khiến tôi thấy thư giãn." }
+          ]
+        },
+        {
+          title: "25. Environment – Môi trường (Lớp 5)",
+          words: [
+            { english: "environment", vietnamese: "môi trường", englishExample: "We must protect our environment.", vietnameseExample: "Chúng ta phải bảo vệ môi trường." },
+            { english: "recycle", vietnamese: "tái chế", englishExample: "We recycle paper and plastic bottles.", vietnameseExample: "Chúng tôi tái chế giấy và chai nhựa." },
+            { english: "save", vietnamese: "tiết kiệm", englishExample: "We save water by turning off the tap.", vietnameseExample: "Chúng tôi tiết kiệm nước bằng cách tắt vòi." },
+            { english: "plant", vietnamese: "trồng cây", englishExample: "We plant trees every Earth Day.", vietnameseExample: "Chúng tôi trồng cây vào Ngày Trái Đất." },
+            { english: "pollution", vietnamese: "ô nhiễm", englishExample: "Air pollution is a big problem in cities.", vietnameseExample: "Ô nhiễm không khí là vấn đề lớn ở thành phố." },
+            { english: "rubbish", vietnamese: "rác", englishExample: "Don't throw rubbish on the street.", vietnameseExample: "Đừng vứt rác trên đường." },
+            { english: "clean", vietnamese: "dọn dẹp", englishExample: "We keep our classroom clean every day.", vietnameseExample: "Chúng tôi giữ lớp học sạch sẽ mỗi ngày." },
+            { english: "nature", vietnamese: "thiên nhiên", englishExample: "We love walking in nature parks.", vietnameseExample: "Chúng tôi thích đi dạo trong công viên thiên nhiên." },
+            { english: "reuse", vietnamese: "tái sử dụng", englishExample: "We reuse old bottles to grow plants.", vietnameseExample: "Chúng tôi tái sử dụng chai cũ để trồng cây." },
+            { english: "protect", vietnamese: "bảo vệ", englishExample: "We should protect animals and forests.", vietnameseExample: "Chúng ta nên bảo vệ động vật và rừng." }
+          ]
+        },
+        {
+          title: "26. Technology – Công nghệ (Lớp 5)",
+          words: [
+            { english: "computer", vietnamese: "máy tính", englishExample: "I use the computer to do my homework.", vietnameseExample: "Tôi dùng máy tính để làm bài tập về nhà." },
+            { english: "laptop", vietnamese: "máy tính xách tay", englishExample: "My dad bought me a new laptop for studying.", vietnameseExample: "Bố mua cho tôi một chiếc laptop mới để học." },
+            { english: "tablet", vietnamese: "máy tính bảng", englishExample: "I watch cartoons on my tablet every evening.", vietnameseExample: "Tôi xem phim hoạt hình trên máy tính bảng mỗi tối." },
+            { english: "smartphone", vietnamese: "điện thoại thông minh", englishExample: "Smartphones help us stay in touch with friends.", vietnameseExample: "Điện thoại thông minh giúp chúng ta giữ liên lạc với bạn bè." },
+            { english: "internet", vietnamese: "internet", englishExample: "I search for pictures on the internet.", vietnameseExample: "Tôi tìm hình ảnh trên Internet." },
+            { english: "keyboard", vietnamese: "bàn phím", englishExample: "I type words on the keyboard.", vietnameseExample: "Tôi gõ từ trên bàn phím." },
+            { english: "mouse", vietnamese: "chuột máy tính", englishExample: "Move the mouse to click on the icon.", vietnameseExample: "Di chuyển chuột để nhấn vào biểu tượng." },
+            { english: "charger", vietnamese: "sạc", englishExample: "I can't find my phone charger.", vietnameseExample: "Tôi không tìm thấy sạc điện thoại của mình." },
+            { english: "headphones", vietnamese: "tai nghe", englishExample: "I listen to music with my headphones.", vietnameseExample: "Tôi nghe nhạc bằng tai nghe." },
+            { english: "printer", vietnamese: "máy in", englishExample: "We print our homework with the printer.", vietnameseExample: "Chúng tôi in bài tập bằng máy in." }
+          ]
+        },
+        {
+          title: "27. Emotions & Actions – Cảm xúc & Hành động (Lớp 5)",
+          words: [
+            { english: "laugh", vietnamese: "cười", englishExample: "We laugh a lot when we watch funny videos.", vietnameseExample: "Chúng tôi cười rất nhiều khi xem video hài." },
+            { english: "cry", vietnamese: "khóc", englishExample: "The baby cries because he is hungry.", vietnameseExample: "Em bé khóc vì đói." },
+            { english: "smile", vietnamese: "mỉm cười", englishExample: "She smiles when she sees her puppy.", vietnameseExample: "Cô ấy mỉm cười khi thấy chú cún con." },
+            { english: "shout", vietnamese: "hét", englishExample: "The teacher shouts because the class is too noisy.", vietnameseExample: "Cô giáo hét lên vì lớp quá ồn." },
+            { english: "jump", vietnamese: "nhảy", englishExample: "The boy jumps high over the rope.", vietnameseExample: "Cậu bé nhảy cao qua sợi dây." },
+            { english: "run", vietnamese: "chạy", englishExample: "I run faster than my friends.", vietnameseExample: "Tôi chạy nhanh hơn các bạn." },
+            { english: "help", vietnamese: "giúp đỡ", englishExample: "I help my mom clean the house.", vietnameseExample: "Tôi giúp mẹ dọn nhà." },
+            { english: "play", vietnamese: "chơi", englishExample: "We play board games together at weekends.", vietnameseExample: "Chúng tôi chơi trò chơi bàn cờ cùng nhau vào cuối tuần." },
+            { english: "study", vietnamese: "học", englishExample: "I study English every night before bed.", vietnameseExample: "Tôi học tiếng Anh mỗi tối trước khi đi ngủ." },
+            { english: "draw", vietnamese: "vẽ", englishExample: "She draws beautiful pictures of animals.", vietnameseExample: "Cô ấy vẽ những bức tranh động vật rất đẹp." }
+          ]
+        },
+        {
+          title: "28. Festivals Around the World – Lễ hội trên thế giới",
+          words: [
+            { english: "carnival", vietnamese: "lễ hội hóa trang", englishExample: "People wear colorful costumes at the carnival.", vietnameseExample: "Mọi người mặc trang phục sặc sỡ trong lễ hội hóa trang." },
+            { english: "Halloween", vietnamese: "Halloween", englishExample: "Children wear scary costumes at Halloween.", vietnameseExample: "Trẻ em mặc trang phục đáng sợ vào lễ Halloween." },
+            { english: "Songkran", vietnamese: "Songkran", englishExample: "Songkran is the water festival in Thailand.", vietnameseExample: "Songkran là lễ hội té nước ở Thái Lan." },
+            { english: "Holi", vietnamese: "Holi", englishExample: "People throw colors during the Holi festival.", vietnameseExample: "Mọi người tung màu trong lễ hội Holi." },
+            { english: "Thanksgiving", vietnamese: "Lễ Tạ Ơn", englishExample: "Families come together for Thanksgiving dinner.", vietnameseExample: "Các gia đình sum họp trong bữa tối Lễ Tạ Ơn." },
+            { english: "Easter", vietnamese: "Lễ Phục Sinh", englishExample: "We paint eggs at Easter.", vietnameseExample: "Chúng tôi tô màu trứng vào lễ Phục Sinh." },
+            { english: "Christmas", vietnamese: "Giáng Sinh", englishExample: "We exchange gifts at Christmas.", vietnameseExample: "Chúng tôi tặng quà cho nhau vào Giáng Sinh." },
+            { english: "New Year", vietnamese: "Năm Mới", englishExample: "There are fireworks everywhere on New Year's Eve.", vietnameseExample: "Có pháo hoa khắp nơi vào đêm giao thừa." },
+            { english: "Lunar New Year", vietnamese: "Tết Âm lịch", englishExample: "The Lunar New Year is very important in Vietnam.", vietnameseExample: "Tết Âm lịch rất quan trọng ở Việt Nam." },
+            { english: "festival", vietnamese: "lễ hội", englishExample: "Every country has its own special festivals.", vietnameseExample: "Mỗi quốc gia đều có lễ hội riêng của mình." }
+          ]
+        },
+        {
+          title: "29. School Life – Cuộc sống học đường (Lớp 5)",
+          words: [
+            { english: "recess", vietnamese: "giờ giải lao", englishExample: "We play games during recess.", vietnameseExample: "Chúng tôi chơi trò chơi trong giờ ra chơi." },
+            { english: "classmate", vietnamese: "bạn cùng lớp", englishExample: "My classmates are very friendly.", vietnameseExample: "Bạn cùng lớp của tôi rất thân thiện." },
+            { english: "homework", vietnamese: "bài tập về nhà", englishExample: "I always finish my homework on time.", vietnameseExample: "Tôi luôn hoàn thành bài tập đúng hạn." },
+            { english: "lesson", vietnamese: "bài học", englishExample: "Our Science lesson is very interesting today.", vietnameseExample: "Tiết Khoa học hôm nay rất thú vị." },
+            { english: "subject", vietnamese: "môn học", englishExample: "English is my favourite subject.", vietnameseExample: "Tiếng Anh là môn học yêu thích của tôi." },
+            { english: "blackboard", vietnamese: "bảng đen", englishExample: "The teacher writes on the blackboard.", vietnameseExample: "Cô giáo viết lên bảng đen." },
+            { english: "project", vietnamese: "dự án", englishExample: "We are working on a group project.", vietnameseExample: "Chúng tôi đang làm một dự án nhóm." },
+            { english: "uniform", vietnamese: "đồng phục", englishExample: "We wear our school uniform every day.", vietnameseExample: "Chúng tôi mặc đồng phục trường mỗi ngày." },
+            { english: "library", vietnamese: "thư viện", englishExample: "I borrow two books from the school library.", vietnameseExample: "Tôi mượn hai quyển sách từ thư viện trường." },
+            { english: "report", vietnamese: "bài báo cáo", englishExample: "I write a short report about animals.", vietnameseExample: "Tôi viết một bài báo cáo ngắn về động vật." }
+          ]
+        },
+        {
+          title: "30. Daily Routines 2 – Thói quen hằng ngày (mở rộng)",
+          words: [
+            { english: "wake up", vietnamese: "thức dậy", englishExample: "I wake up at six o'clock every morning.", vietnameseExample: "Tôi thức dậy lúc sáu giờ mỗi sáng." },
+            { english: "brush teeth", vietnamese: "đánh răng", englishExample: "I brush my teeth after breakfast.", vietnameseExample: "Tôi đánh răng sau bữa sáng." },
+            { english: "have breakfast", vietnamese: "ăn sáng", englishExample: "We have breakfast together before school.", vietnameseExample: "Chúng tôi ăn sáng cùng nhau trước khi đến trường." },
+            { english: "take a shower", vietnamese: "tắm", englishExample: "I take a shower before going to bed.", vietnameseExample: "Tôi tắm trước khi đi ngủ." },
+            { english: "go to school", vietnamese: "đi học", englishExample: "I go to school by bike with my friend.", vietnameseExample: "Tôi đi học bằng xe đạp cùng bạn." },
+            { english: "do homework", vietnamese: "làm bài tập", englishExample: "I do my homework right after dinner.", vietnameseExample: "Tôi làm bài tập ngay sau bữa tối." },
+            { english: "read books", vietnamese: "đọc sách", englishExample: "I read books in the evening.", vietnameseExample: "Tôi đọc sách vào buổi tối." },
+            { english: "play with friends", vietnamese: "chơi với bạn", englishExample: "I play with my friends after school.", vietnameseExample: "Tôi chơi với bạn sau giờ học." },
+            { english: "watch TV", vietnamese: "xem TV", englishExample: "We watch TV together in the living room.", vietnameseExample: "Chúng tôi xem TV cùng nhau trong phòng khách." },
+            { english: "go to bed", vietnamese: "đi ngủ", englishExample: "I go to bed at ten o'clock.", vietnameseExample: "Tôi đi ngủ lúc mười giờ." }
+          ]
+        },
+        {
+          title: "31. Weather 2 – Thời tiết (mở rộng)",
+          words: [
+            { english: "foggy", vietnamese: "sương mù", englishExample: "It's foggy, so we can't see the mountains.", vietnameseExample: "Trời nhiều sương nên chúng tôi không thấy núi." },
+            { english: "stormy", vietnamese: "bão", englishExample: "The weather is stormy today, stay at home!", vietnameseExample: "Hôm nay trời bão, hãy ở nhà nhé!" },
+            { english: "snowy", vietnamese: "có tuyết", englishExample: "It's snowy and cold in winter.", vietnameseExample: "Mùa đông có tuyết và lạnh." },
+            { english: "windy", vietnamese: "có gió", englishExample: "The windy day is perfect for flying kites.", vietnameseExample: "Ngày gió rất thích hợp để thả diều." },
+            { english: "sunny", vietnamese: "nắng", englishExample: "It's sunny, let's go to the park.", vietnameseExample: "Trời nắng, hãy ra công viên nào." },
+            { english: "cloudy", vietnamese: "nhiều mây", englishExample: "The sky is cloudy and grey.", vietnameseExample: "Bầu trời nhiều mây và xám xịt." },
+            { english: "rainbow", vietnamese: "cầu vồng", englishExample: "We can see a rainbow after the rain.", vietnameseExample: "Chúng ta có thể thấy cầu vồng sau cơn mưa." },
+            { english: "temperature", vietnamese: "nhiệt độ", englishExample: "The temperature is thirty degrees today.", vietnameseExample: "Hôm nay nhiệt độ là 30 độ." },
+            { english: "forecast", vietnamese: "dự báo", englishExample: "Let's watch the weather forecast on TV.", vietnameseExample: "Hãy xem dự báo thời tiết trên TV." },
+            { english: "umbrella", vietnamese: "ô", englishExample: "Don't forget your umbrella, it might rain.", vietnameseExample: "Đừng quên ô nhé, có thể trời sẽ mưa." }
+          ]
+        },
+        {
+          title: "32. Hobbies 2 – Sở thích (mở rộng)",
+          words: [
+            { english: "collect", vietnamese: "sưu tập", englishExample: "I like to collect foreign coins.", vietnameseExample: "Tôi thích sưu tập tiền xu nước ngoài." },
+            { english: "painting", vietnamese: "vẽ tranh", englishExample: "Painting is my favourite hobby.", vietnameseExample: "Vẽ tranh là sở thích yêu thích của tôi." },
+            { english: "singing", vietnamese: "ca hát", englishExample: "Singing makes me feel happy.", vietnameseExample: "Hát khiến tôi cảm thấy vui." },
+            { english: "dancing", vietnamese: "nhảy múa", englishExample: "We learn dancing every Saturday.", vietnameseExample: "Chúng tôi học nhảy mỗi thứ Bảy." },
+            { english: "cooking", vietnamese: "nấu ăn", englishExample: "My sister enjoys cooking for the family.", vietnameseExample: "Em gái tôi thích nấu ăn cho gia đình." },
+            { english: "gardening", vietnamese: "làm vườn", englishExample: "My dad does gardening every weekend.", vietnameseExample: "Bố tôi làm vườn mỗi cuối tuần." },
+            { english: "reading", vietnamese: "đọc sách", englishExample: "Reading helps me learn new things.", vietnameseExample: "Đọc sách giúp tôi học điều mới." },
+            { english: "playing chess", vietnamese: "chơi cờ vua", englishExample: "My grandpa teaches me to play chess.", vietnameseExample: "Ông dạy tôi chơi cờ vua." },
+            { english: "drawing", vietnamese: "vẽ", englishExample: "I'm good at drawing animals.", vietnameseExample: "Tôi giỏi vẽ động vật." },
+            { english: "taking photos", vietnamese: "chụp ảnh", englishExample: "I love taking photos of nature.", vietnameseExample: "Tôi thích chụp ảnh thiên nhiên." }
+          ]
+        },
+        {
+          title: "33. Occupations 2 – Nghề nghiệp (mở rộng)",
+          words: [
+            { english: "pilot", vietnamese: "phi công", englishExample: "The pilot flies the airplane safely.", vietnameseExample: "Phi công lái máy bay an toàn." },
+            { english: "firefighter", vietnamese: "lính cứu hỏa", englishExample: "The firefighter saves people from fires.", vietnameseExample: "Lính cứu hỏa cứu người khỏi đám cháy." },
+            { english: "dentist", vietnamese: "nha sĩ", englishExample: "The dentist checks my teeth twice a year.", vietnameseExample: "Nha sĩ kiểm tra răng của tôi hai lần một năm." },
+            { english: "architect", vietnamese: "kiến trúc sư", englishExample: "The architect designs beautiful buildings.", vietnameseExample: "Kiến trúc sư thiết kế những tòa nhà đẹp." },
+            { english: "artist", vietnamese: "họa sĩ", englishExample: "The artist paints wonderful pictures.", vietnameseExample: "Họa sĩ vẽ những bức tranh tuyệt vời." },
+            { english: "writer", vietnamese: "nhà văn", englishExample: "My dream is to be a famous writer.", vietnameseExample: "Ước mơ của tôi là trở thành nhà văn nổi tiếng." },
+            { english: "photographer", vietnamese: "nhiếp ảnh gia", englishExample: "The photographer takes photos at the event.", vietnameseExample: "Nhiếp ảnh gia chụp ảnh tại sự kiện." },
+            { english: "farmer", vietnamese: "nông dân", englishExample: "Farmers grow rice and vegetables.", vietnameseExample: "Nông dân trồng lúa và rau." },
+            { english: "engineer", vietnamese: "kỹ sư", englishExample: "Engineers build bridges and roads.", vietnameseExample: "Kỹ sư xây cầu và đường." },
+            { english: "tailor", vietnamese: "thợ may", englishExample: "The tailor makes new clothes for people.", vietnameseExample: "Thợ may làm quần áo mới cho mọi người." }
+          ]
+        },
+        {
+          title: "34. City Life – Cuộc sống thành phố",
+          words: [
+            { english: "building", vietnamese: "tòa nhà", englishExample: "There are many tall buildings in my city.", vietnameseExample: "Có nhiều tòa nhà cao trong thành phố của tôi." },
+            { english: "traffic", vietnamese: "giao thông", englishExample: "The traffic is very busy in the morning.", vietnameseExample: "Giao thông rất đông vào buổi sáng." },
+            { english: "shop", vietnamese: "cửa hàng", englishExample: "My mom often shops at a big mall.", vietnameseExample: "Mẹ tôi thường mua sắm ở trung tâm thương mại lớn." },
+            { english: "bus stop", vietnamese: "trạm xe buýt", englishExample: "The bus stop is near my school.", vietnameseExample: "Trạm xe buýt gần trường tôi." },
+            { english: "market", vietnamese: "chợ", englishExample: "We buy fruits at the morning market.", vietnameseExample: "Chúng tôi mua trái cây ở chợ sáng." },
+            { english: "street", vietnamese: "đường phố", englishExample: "Our street is clean and full of lights.", vietnameseExample: "Đường của chúng tôi sạch và có nhiều đèn." },
+            { english: "park", vietnamese: "công viên", englishExample: "There's a big park in the city center.", vietnameseExample: "Có một công viên lớn ở trung tâm thành phố." },
+            { english: "hospital", vietnamese: "bệnh viện", englishExample: "The new hospital is very modern.", vietnameseExample: "Bệnh viện mới rất hiện đại." },
+            { english: "bridge", vietnamese: "cây cầu", englishExample: "The bridge connects the two parts of the city.", vietnameseExample: "Cây cầu nối hai phần của thành phố." },
+            { english: "cinema", vietnamese: "rạp chiếu phim", englishExample: "We go to the cinema on Sundays.", vietnameseExample: "Chúng tôi đi xem phim vào Chủ nhật." }
+          ]
+        },
+        {
+          title: "35. Countryside – Nông thôn",
+          words: [
+            { english: "village", vietnamese: "ngôi làng", englishExample: "My grandparents live in a quiet village.", vietnameseExample: "Ông bà tôi sống ở một ngôi làng yên tĩnh." },
+            { english: "farmer", vietnamese: "nông dân", englishExample: "The farmers work hard in the rice fields.", vietnameseExample: "Những người nông dân làm việc chăm chỉ trên ruộng lúa." },
+            { english: "buffalo", vietnamese: "con trâu", englishExample: "The buffalo helps farmers plough the fields.", vietnameseExample: "Con trâu giúp nông dân cày ruộng." },
+            { english: "rice field", vietnamese: "ruộng lúa", englishExample: "We can see green rice fields everywhere.", vietnameseExample: "Chúng ta có thể thấy ruộng lúa xanh ở khắp nơi." },
+            { english: "pond", vietnamese: "ao", englishExample: "There are many fish in the pond.", vietnameseExample: "Có nhiều cá trong ao." },
+            { english: "tree", vietnamese: "cây", englishExample: "Big trees give shade to the road.", vietnameseExample: "Cây lớn cho bóng mát trên con đường." },
+            { english: "chicken", vietnamese: "gà", englishExample: "Chickens walk around the yard.", vietnameseExample: "Gà đi quanh sân." },
+            { english: "farmer's house", vietnamese: "nhà nông dân", englishExample: "The farmer's house is small but clean.", vietnameseExample: "Nhà của người nông dân nhỏ nhưng sạch." },
+            { english: "bicycle", vietnamese: "xe đạp", englishExample: "People ride bicycles in the countryside.", vietnameseExample: "Người dân đi xe đạp ở nông thôn." },
+            { english: "field", vietnamese: "cánh đồng", englishExample: "Children fly kites in the fields.", vietnameseExample: "Trẻ em thả diều trên cánh đồng." }
+          ]
+        },
+        {
+          title: "36. Science & Space – Khoa học & Vũ trụ",
+          words: [
+            { english: "experiment", vietnamese: "thí nghiệm", englishExample: "We do a science experiment in the lab.", vietnameseExample: "Chúng tôi làm thí nghiệm khoa học trong phòng thí nghiệm." },
+            { english: "planet", vietnamese: "hành tinh", englishExample: "Earth is the third planet from the Sun.", vietnameseExample: "Trái Đất là hành tinh thứ ba tính từ Mặt Trời." },
+            { english: "astronaut", vietnamese: "phi hành gia", englishExample: "The astronaut works on a space station.", vietnameseExample: "Phi hành gia làm việc trên trạm vũ trụ." },
+            { english: "rocket", vietnamese: "tên lửa", englishExample: "The rocket flies into space.", vietnameseExample: "Tên lửa bay vào không gian." },
+            { english: "gravity", vietnamese: "trọng lực", englishExample: "Gravity pulls everything to the ground.", vietnameseExample: "Trọng lực kéo mọi vật xuống đất." },
+            { english: "star", vietnamese: "ngôi sao", englishExample: "The stars shine brightly at night.", vietnameseExample: "Những ngôi sao tỏa sáng rực rỡ vào ban đêm." },
+            { english: "moon", vietnamese: "mặt trăng", englishExample: "We can see the moon clearly tonight.", vietnameseExample: "Tối nay chúng ta có thể thấy mặt trăng rõ ràng." },
+            { english: "sky", vietnamese: "bầu trời", englishExample: "The sky is full of stars.", vietnameseExample: "Bầu trời đầy sao." },
+            { english: "light", vietnamese: "ánh sáng", englishExample: "Light helps us see things around us.", vietnameseExample: "Ánh sáng giúp chúng ta nhìn thấy mọi vật xung quanh." },
+            { english: "invention", vietnamese: "phát minh", englishExample: "The telephone is a great invention.", vietnameseExample: "Điện thoại là một phát minh vĩ đại." }
+          ]
+        },
+        {
+          title: "37. Communication 2 – Giao tiếp (mở rộng)",
+          words: [
+            { english: "conversation", vietnamese: "cuộc trò chuyện", englishExample: "We have an English conversation every morning.", vietnameseExample: "Chúng tôi trò chuyện bằng tiếng Anh mỗi sáng." },
+            { english: "question", vietnamese: "câu hỏi", englishExample: "I asked the teacher a question.", vietnameseExample: "Tôi hỏi cô giáo một câu hỏi." },
+            { english: "answer", vietnamese: "câu trả lời", englishExample: "Please answer my question carefully.", vietnameseExample: "Làm ơn trả lời câu hỏi của tôi cẩn thận." },
+            { english: "letter", vietnamese: "lá thư", englishExample: "I wrote a letter to my pen friend in Japan.", vietnameseExample: "Tôi viết thư cho bạn thư từ Nhật Bản." },
+            { english: "phone call", vietnamese: "cuộc gọi điện thoại", englishExample: "She made a phone call to her mother.", vietnameseExample: "Cô ấy gọi điện cho mẹ." },
+            { english: "chat", vietnamese: "trò chuyện", englishExample: "We often chat online after doing homework.", vietnameseExample: "Chúng tôi thường trò chuyện trực tuyến sau khi làm bài tập." },
+            { english: "message", vietnamese: "tin nhắn", englishExample: "I left a message for my teacher.", vietnameseExample: "Tôi để lại lời nhắn cho cô giáo." },
+            { english: "online", vietnamese: "trực tuyến", englishExample: "We study English online on weekends.", vietnameseExample: "Chúng tôi học tiếng Anh trực tuyến vào cuối tuần." },
+            { english: "translate", vietnamese: "dịch", englishExample: "I can translate short English sentences.", vietnameseExample: "Tôi có thể dịch những câu tiếng Anh ngắn." },
+            { english: "reply", vietnamese: "trả lời", englishExample: "Don't forget to reply to your friend's message.", vietnameseExample: "Đừng quên trả lời tin nhắn của bạn." }
+          ]
+        },
+        {
+          title: "38. Family Life – Cuộc sống gia đình",
+          words: [
+            { english: "parents", vietnamese: "bố mẹ", englishExample: "My parents always take care of me.", vietnameseExample: "Bố mẹ tôi luôn chăm sóc tôi." },
+            { english: "children", vietnamese: "con cái", englishExample: "The children are playing in the garden.", vietnameseExample: "Những đứa trẻ đang chơi trong vườn." },
+            { english: "chores", vietnamese: "việc nhà", englishExample: "I help my parents with house chores.", vietnameseExample: "Tôi giúp bố mẹ làm việc nhà." },
+            { english: "cook", vietnamese: "nấu ăn", englishExample: "My mom cooks dinner every evening.", vietnameseExample: "Mẹ tôi nấu bữa tối mỗi tối." },
+            { english: "clean", vietnamese: "dọn dẹp", englishExample: "We clean our house every Sunday.", vietnameseExample: "Chúng tôi dọn nhà mỗi Chủ nhật." },
+            { english: "dinner", vietnamese: "bữa tối", englishExample: "Our family has dinner together at 7 p.m.", vietnameseExample: "Gia đình tôi ăn tối cùng nhau lúc 7 giờ." },
+            { english: "homework", vietnamese: "bài tập về nhà", englishExample: "I do my homework after dinner.", vietnameseExample: "Tôi làm bài tập sau bữa tối." },
+            { english: "play", vietnamese: "chơi", englishExample: "We play board games together after school.", vietnameseExample: "Chúng tôi chơi trò chơi cùng nhau sau giờ học." },
+            { english: "love", vietnamese: "yêu thương", englishExample: "My family loves me very much.", vietnameseExample: "Gia đình tôi rất yêu tôi." },
+            { english: "help", vietnamese: "giúp đỡ", englishExample: "I help my sister with her homework.", vietnameseExample: "Tôi giúp em gái làm bài tập." }
+          ]
+        },
+        {
+          title: "39. Travel 2 – Du lịch (mở rộng)",
+          words: [
+            { english: "airport", vietnamese: "sân bay", englishExample: "We arrived at the airport early in the morning.", vietnameseExample: "Chúng tôi đến sân bay từ sáng sớm." },
+            { english: "ticket", vietnamese: "vé", englishExample: "I bought a train ticket to Hue.", vietnameseExample: "Tôi mua vé tàu đi Huế." },
+            { english: "luggage", vietnamese: "hành lý", englishExample: "Our luggage is very heavy.", vietnameseExample: "Hành lý của chúng tôi rất nặng." },
+            { english: "passport", vietnamese: "hộ chiếu", englishExample: "Don't forget your passport when you travel abroad.", vietnameseExample: "Đừng quên hộ chiếu khi đi nước ngoài." },
+            { english: "guide", vietnamese: "hướng dẫn viên", englishExample: "The tour guide shows us famous places.", vietnameseExample: "Hướng dẫn viên du lịch chỉ cho chúng tôi những nơi nổi tiếng." },
+            { english: "map", vietnamese: "bản đồ", englishExample: "Let's look at the map to find the museum.", vietnameseExample: "Hãy xem bản đồ để tìm bảo tàng." },
+            { english: "road", vietnamese: "con đường", englishExample: "The road to the village is narrow but beautiful.", vietnameseExample: "Con đường đến làng hẹp nhưng đẹp." },
+            { english: "journey", vietnamese: "chuyến đi", englishExample: "The journey takes about two hours.", vietnameseExample: "Chuyến đi mất khoảng hai giờ." },
+            { english: "foreign", vietnamese: "nước ngoài", englishExample: "I want to visit a foreign country one day.", vietnameseExample: "Tôi muốn đến thăm một đất nước khác vào một ngày nào đó." },
+            { english: "travel", vietnamese: "du lịch", englishExample: "We love to travel and learn about new cultures.", vietnameseExample: "Chúng tôi thích du lịch và học về các nền văn hóa mới." }
+          ]
+        },
+        {
+          title: "40. Body & Health 2 – Cơ thể & Sức khỏe (mở rộng)",
+          words: [
+            { english: "headache", vietnamese: "đau đầu", englishExample: "I have a headache because I studied too long.", vietnameseExample: "Tôi bị đau đầu vì học quá lâu." },
+            { english: "stomach", vietnamese: "dạ dày", englishExample: "My stomach hurts after eating too much.", vietnameseExample: "Bụng tôi đau sau khi ăn quá nhiều." },
+            { english: "finger", vietnamese: "ngón tay", englishExample: "I cut my finger while cooking.", vietnameseExample: "Tôi bị đứt tay khi đang nấu ăn." },
+            { english: "knee", vietnamese: "đầu gối", englishExample: "He hurt his knee when playing football.", vietnameseExample: "Cậu ấy bị đau đầu gối khi chơi bóng." },
+            { english: "doctor", vietnamese: "bác sĩ", englishExample: "The doctor gives me some medicine.", vietnameseExample: "Bác sĩ cho tôi ít thuốc." },
+            { english: "nurse", vietnamese: "y tá", englishExample: "The nurse takes care of sick children.", vietnameseExample: "Y tá chăm sóc những đứa trẻ bị ốm." },
+            { english: "exercise", vietnamese: "tập thể dục", englishExample: "We do morning exercise in the schoolyard.", vietnameseExample: "Chúng tôi tập thể dục buổi sáng ở sân trường." },
+            { english: "healthy", vietnamese: "khỏe mạnh", englishExample: "Eating fruit helps us stay healthy.", vietnameseExample: "Ăn trái cây giúp chúng ta khỏe mạnh." },
+            { english: "sick", vietnamese: "ốm", englishExample: "I can't go out today because I'm sick.", vietnameseExample: "Hôm nay tôi không thể ra ngoài vì bị ốm." },
+            { english: "hospital", vietnamese: "bệnh viện", englishExample: "My mother works in a big hospital.", vietnameseExample: "Mẹ tôi làm việc trong một bệnh viện lớn." }
+          ]
+        },
+        {
+          title: "41. Transport 2 – Phương tiện giao thông (mở rộng)",
+          words: [
+            { english: "bus", vietnamese: "xe buýt", englishExample: "I go to school by bus every morning.", vietnameseExample: "Tôi đi học bằng xe buýt mỗi sáng." },
+            { english: "taxi", vietnamese: "taxi", englishExample: "We take a taxi to the airport.", vietnameseExample: "Chúng tôi đi taxi đến sân bay." },
+            { english: "train", vietnamese: "tàu hỏa", englishExample: "The train arrives at ten o'clock.", vietnameseExample: "Tàu đến lúc 10 giờ." },
+            { english: "ship", vietnamese: "tàu thủy", englishExample: "A big ship is sailing on the sea.", vietnameseExample: "Một con tàu lớn đang chạy trên biển." },
+            { english: "boat", vietnamese: "thuyền", englishExample: "We had a boat trip on the river.", vietnameseExample: "Chúng tôi có một chuyến đi thuyền trên sông." },
+            { english: "airplane", vietnamese: "máy bay", englishExample: "The airplane is flying above the clouds.", vietnameseExample: "Máy bay đang bay trên những đám mây." },
+            { english: "helicopter", vietnamese: "trực thăng", englishExample: "The helicopter can land anywhere.", vietnameseExample: "Trực thăng có thể hạ cánh ở bất cứ đâu." },
+            { english: "motorbike", vietnamese: "xe máy", englishExample: "My father rides his motorbike to work.", vietnameseExample: "Bố tôi đi làm bằng xe máy." },
+            { english: "bicycle", vietnamese: "xe đạp", englishExample: "I ride my bicycle to school with my friends.", vietnameseExample: "Tôi đi học bằng xe đạp cùng bạn bè." },
+            { english: "traffic light", vietnamese: "đèn giao thông", englishExample: "Stop when the traffic light is red.", vietnameseExample: "Dừng lại khi đèn giao thông màu đỏ." }
+          ]
+        },
+        {
+          title: "42. Food & Drinks 2 – Món ăn & Đồ uống (mở rộng)",
+          words: [
+            { english: "beef", vietnamese: "thịt bò", englishExample: "I eat beef and rice for lunch.", vietnameseExample: "Tôi ăn thịt bò và cơm vào bữa trưa." },
+            { english: "pork", vietnamese: "thịt heo", englishExample: "My mother cooks pork with vegetables.", vietnameseExample: "Mẹ tôi nấu thịt heo với rau." },
+            { english: "soup", vietnamese: "súp", englishExample: "This soup is hot and delicious.", vietnameseExample: "Món canh này nóng và ngon." },
+            { english: "salad", vietnamese: "salad", englishExample: "I eat salad because it's healthy.", vietnameseExample: "Tôi ăn salad vì nó tốt cho sức khỏe." },
+            { english: "bread", vietnamese: "bánh mì", englishExample: "We have bread and milk for breakfast.", vietnameseExample: "Chúng tôi ăn bánh mì và sữa vào bữa sáng." },
+            { english: "egg", vietnamese: "trứng", englishExample: "I fry two eggs for my breakfast.", vietnameseExample: "Tôi rán hai quả trứng cho bữa sáng." },
+            { english: "juice", vietnamese: "nước ép", englishExample: "She drinks orange juice every morning.", vietnameseExample: "Cô ấy uống nước cam mỗi sáng." },
+            { english: "milk", vietnamese: "sữa", englishExample: "Milk helps children grow strong.", vietnameseExample: "Sữa giúp trẻ em phát triển khỏe mạnh." },
+            { english: "ice cream", vietnamese: "kem", englishExample: "Let's eat ice cream after lunch.", vietnameseExample: "Hãy ăn kem sau bữa trưa nhé." },
+            { english: "noodle", vietnamese: "mì", englishExample: "I like eating noodle soup for dinner.", vietnameseExample: "Tôi thích ăn mì nước vào bữa tối." }
+          ]
+        },
+        {
+          title: "43. Technology 2 – Công nghệ (mở rộng)",
+          words: [
+            { english: "screen", vietnamese: "màn hình", englishExample: "The computer screen is very bright.", vietnameseExample: "Màn hình máy tính rất sáng." },
+            { english: "keyboard", vietnamese: "bàn phím", englishExample: "I type fast on the keyboard.", vietnameseExample: "Tôi gõ nhanh trên bàn phím." },
+            { english: "mouse", vietnamese: "chuột", englishExample: "Click the mouse to open the file.", vietnameseExample: "Nhấp chuột để mở tệp." },
+            { english: "email", vietnamese: "email", englishExample: "I send my teacher an email every week.", vietnameseExample: "Tôi gửi email cho cô giáo mỗi tuần." },
+            { english: "website", vietnamese: "trang web", englishExample: "We read English stories on this website.", vietnameseExample: "Chúng tôi đọc truyện tiếng Anh trên trang web này." },
+            { english: "password", vietnamese: "mật khẩu", englishExample: "Don't tell anyone your password.", vietnameseExample: "Đừng nói mật khẩu của bạn cho ai cả." },
+            { english: "download", vietnamese: "tải xuống", englishExample: "I download music from the Internet.", vietnameseExample: "Tôi tải nhạc từ Internet." },
+            { english: "video", vietnamese: "video", englishExample: "I watch funny videos online.", vietnameseExample: "Tôi xem video hài trực tuyến." },
+            { english: "photo", vietnamese: "ảnh", englishExample: "My dad takes photos of our family.", vietnameseExample: "Bố tôi chụp ảnh gia đình chúng tôi." },
+            { english: "battery", vietnamese: "pin", englishExample: "My phone battery is low, I need to charge it.", vietnameseExample: "Pin điện thoại của tôi yếu, tôi cần sạc." }
+          ]
+        },
+        {
+          title: "44. Time & Calendar – Thời gian & Lịch",
+          words: [
+            { english: "morning", vietnamese: "buổi sáng", englishExample: "I get up early in the morning.", vietnameseExample: "Tôi dậy sớm vào buổi sáng." },
+            { english: "afternoon", vietnamese: "buổi chiều", englishExample: "We play football in the afternoon.", vietnameseExample: "Chúng tôi chơi bóng vào buổi chiều." },
+            { english: "evening", vietnamese: "buổi tối", englishExample: "My family watches TV in the evening.", vietnameseExample: "Gia đình tôi xem TV vào buổi tối." },
+            { english: "night", vietnamese: "ban đêm", englishExample: "I go to bed at night after reading.", vietnameseExample: "Tôi đi ngủ vào ban đêm sau khi đọc sách." },
+            { english: "week", vietnamese: "tuần", englishExample: "There are seven days in a week.", vietnameseExample: "Một tuần có bảy ngày." },
+            { english: "month", vietnamese: "tháng", englishExample: "February is the shortest month of the year.", vietnameseExample: "Tháng Hai là tháng ngắn nhất trong năm." },
+            { english: "year", vietnamese: "năm", englishExample: "A year has twelve months.", vietnameseExample: "Một năm có mười hai tháng." },
+            { english: "today", vietnamese: "hôm nay", englishExample: "Today is my mother's birthday.", vietnameseExample: "Hôm nay là sinh nhật của mẹ tôi." },
+            { english: "tomorrow", vietnamese: "ngày mai", englishExample: "Tomorrow will be Sunday.", vietnameseExample: "Ngày mai sẽ là Chủ nhật." },
+            { english: "calendar", vietnamese: "lịch", englishExample: "The calendar is hanging on the wall.", vietnameseExample: "Lịch treo trên tường." }
+          ]
+        },
+        {
+          title: "45. People & Occupations 3 – Nghề nghiệp (mở rộng nâng cao)",
+          words: [
+            { english: "waiter", vietnamese: "bồi bàn nam", englishExample: "The waiter brings food to the table.", vietnameseExample: "Người phục vụ mang đồ ăn ra bàn." },
+            { english: "waitress", vietnamese: "bồi bàn nữ", englishExample: "The waitress is very friendly.", vietnameseExample: "Cô phục vụ rất thân thiện." },
+            { english: "builder", vietnamese: "thợ xây", englishExample: "The builders are building a new house.", vietnameseExample: "Những người thợ xây đang xây một ngôi nhà mới." },
+            { english: "cleaner", vietnamese: "người dọn dẹp", englishExample: "The cleaner keeps the classroom tidy.", vietnameseExample: "Người dọn dẹp giữ cho lớp học gọn gàng." },
+            { english: "actor", vietnamese: "diễn viên", englishExample: "My brother wants to be a movie actor.", vietnameseExample: "Anh tôi muốn trở thành diễn viên điện ảnh." },
+            { english: "dancer", vietnamese: "vũ công", englishExample: "She is a good dancer at school.", vietnameseExample: "Cô ấy là một vũ công giỏi ở trường." },
+            { english: "singer", vietnamese: "ca sĩ", englishExample: "The singer has a beautiful voice.", vietnameseExample: "Ca sĩ có giọng hát hay." },
+            { english: "painter", vietnamese: "họa sĩ", englishExample: "The painter is drawing a picture of the river.", vietnameseExample: "Họa sĩ đang vẽ một bức tranh về dòng sông." },
+            { english: "driver", vietnamese: "tài xế", englishExample: "The bus driver takes students to school.", vietnameseExample: "Tài xế xe buýt đưa học sinh đến trường." },
+            { english: "scientist", vietnamese: "nhà khoa học", englishExample: "The scientist works in a modern lab.", vietnameseExample: "Nhà khoa học làm việc trong phòng thí nghiệm hiện đại." }
+          ]
+        },
+        {
+          title: "46. Travel & Vacation – Du lịch & Kỳ nghỉ (nâng cao)",
+          words: [
+            { english: "travel", vietnamese: "du lịch", englishExample: "We love to travel and learn about new countries.", vietnameseExample: "Chúng tôi thích du lịch và tìm hiểu về các quốc gia mới." },
+            { english: "trip", vietnamese: "chuyến đi", englishExample: "Our class will have a trip to Ha Long Bay next month.", vietnameseExample: "Lớp tôi sẽ có chuyến đi Hạ Long vào tháng tới." },
+            { english: "vacation", vietnamese: "kỳ nghỉ", englishExample: "We usually go to the beach on summer vacation.", vietnameseExample: "Chúng tôi thường đi biển vào kỳ nghỉ hè." },
+            { english: "hotel", vietnamese: "khách sạn", englishExample: "The hotel is near the sea and very comfortable.", vietnameseExample: "Khách sạn gần biển và rất thoải mái." },
+            { english: "beach", vietnamese: "bãi biển", englishExample: "We build sandcastles on the beach.", vietnameseExample: "Chúng tôi xây lâu đài cát trên bãi biển." },
+            { english: "mountain", vietnamese: "núi", englishExample: "We climbed a tall mountain last weekend.", vietnameseExample: "Cuối tuần trước chúng tôi leo một ngọn núi cao." },
+            { english: "suitcase", vietnamese: "vali", englishExample: "I pack my clothes in a big suitcase.", vietnameseExample: "Tôi xếp quần áo vào một chiếc vali lớn." },
+            { english: "map", vietnamese: "bản đồ", englishExample: "The map helps us find the way.", vietnameseExample: "Bản đồ giúp chúng tôi tìm đường." },
+            { english: "camera", vietnamese: "máy ảnh", englishExample: "I take beautiful pictures with my camera.", vietnameseExample: "Tôi chụp những bức ảnh đẹp bằng máy ảnh của mình." },
+            { english: "guide", vietnamese: "hướng dẫn viên", englishExample: "The tour guide tells us stories about the city.", vietnameseExample: "Hướng dẫn viên kể cho chúng tôi nghe chuyện về thành phố." }
+          ]
+        },
+        {
+          title: "47. Feelings 3 – Cảm xúc (nâng cao)",
+          words: [
+            { english: "nervous", vietnamese: "hồi hộp", englishExample: "I feel nervous before speaking in front of the class.", vietnameseExample: "Tôi cảm thấy hồi hộp trước khi nói trước lớp." },
+            { english: "excited", vietnamese: "háo hức", englishExample: "We are excited about the school festival.", vietnameseExample: "Chúng tôi rất háo hức về lễ hội của trường." },
+            { english: "proud", vietnamese: "tự hào", englishExample: "I'm proud of my family and my school.", vietnameseExample: "Tôi tự hào về gia đình và trường học của mình." },
+            { english: "bored", vietnamese: "chán", englishExample: "I get bored when I have nothing to do.", vietnameseExample: "Tôi thấy chán khi không có gì làm." },
+            { english: "calm", vietnamese: "bình tĩnh", englishExample: "She stays calm even when things go wrong.", vietnameseExample: "Cô ấy vẫn bình tĩnh ngay cả khi mọi việc sai." },
+            { english: "scared", vietnamese: "sợ", englishExample: "The little boy is scared of the dark.", vietnameseExample: "Cậu bé sợ bóng tối." },
+            { english: "angry", vietnamese: "giận", englishExample: "Mom is angry because I didn't do my homework.", vietnameseExample: "Mẹ giận vì tôi không làm bài tập." },
+            { english: "surprised", vietnamese: "ngạc nhiên", englishExample: "I was surprised to see my old friend.", vietnameseExample: "Tôi ngạc nhiên khi gặp lại bạn cũ." },
+            { english: "worried", vietnamese: "lo lắng", englishExample: "He is worried about the exam tomorrow.", vietnameseExample: "Cậu ấy lo lắng về bài kiểm tra ngày mai." },
+            { english: "happy", vietnamese: "vui", englishExample: "I'm happy when I play with my friends.", vietnameseExample: "Tôi vui khi chơi với bạn bè." }
+          ]
+        },
+        {
+          title: "48. Body & Health 3 – Cơ thể & Sức khỏe (mở rộng)",
+          words: [
+            { english: "toothache", vietnamese: "đau răng", englishExample: "I have a toothache, so I go to the dentist.", vietnameseExample: "Tôi bị đau răng nên tôi đi nha sĩ." },
+            { english: "headache", vietnamese: "đau đầu", englishExample: "I get a headache after studying too long.", vietnameseExample: "Tôi bị đau đầu sau khi học quá lâu." },
+            { english: "fever", vietnamese: "sốt", englishExample: "She has a high fever today.", vietnameseExample: "Hôm nay cô ấy bị sốt cao." },
+            { english: "cough", vietnamese: "ho", englishExample: "I have a cough because it's cold.", vietnameseExample: "Tôi bị ho vì trời lạnh." },
+            { english: "medicine", vietnamese: "thuốc", englishExample: "The doctor gives me some medicine to feel better.", vietnameseExample: "Bác sĩ cho tôi thuốc để thấy dễ chịu hơn." },
+            { english: "healthy", vietnamese: "khỏe mạnh", englishExample: "We eat vegetables to stay healthy.", vietnameseExample: "Chúng tôi ăn rau để giữ sức khỏe." },
+            { english: "sick", vietnamese: "ốm", englishExample: "I stay at home when I'm sick.", vietnameseExample: "Tôi ở nhà khi bị ốm." },
+            { english: "hospital", vietnamese: "bệnh viện", englishExample: "My aunt works at the city hospital.", vietnameseExample: "Cô tôi làm việc ở bệnh viện thành phố." },
+            { english: "exercise", vietnamese: "tập thể dục", englishExample: "Morning exercise makes me strong.", vietnameseExample: "Tập thể dục buổi sáng giúp tôi khỏe mạnh." },
+            { english: "doctor", vietnamese: "bác sĩ", englishExample: "The doctor takes care of sick people.", vietnameseExample: "Bác sĩ chăm sóc người bệnh." }
+          ]
+        },
+        {
+          title: "49. Nature 2 – Thiên nhiên (mở rộng)",
+          words: [
+            { english: "river", vietnamese: "sông", englishExample: "The river runs through our town.", vietnameseExample: "Con sông chảy qua thị trấn của chúng tôi." },
+            { english: "sea", vietnamese: "biển", englishExample: "The sea is calm and blue today.", vietnameseExample: "Biển hôm nay yên và xanh." },
+            { english: "forest", vietnamese: "rừng", englishExample: "The forest is full of tall trees.", vietnameseExample: "Khu rừng đầy những cây cao." },
+            { english: "mountain", vietnamese: "núi", englishExample: "The mountain is covered with snow.", vietnameseExample: "Ngọn núi phủ đầy tuyết." },
+            { english: "flower", vietnamese: "hoa", englishExample: "These flowers smell so sweet.", vietnameseExample: "Những bông hoa này có mùi rất thơm." },
+            { english: "tree", vietnamese: "cây", englishExample: "The tree gives shade to the playground.", vietnameseExample: "Cây cho bóng mát ở sân chơi." },
+            { english: "sky", vietnamese: "bầu trời", englishExample: "The sky turns orange at sunset.", vietnameseExample: "Bầu trời chuyển sang màu cam khi hoàng hôn." },
+            { english: "cloud", vietnamese: "mây", englishExample: "White clouds float in the blue sky.", vietnameseExample: "Mây trắng trôi trên bầu trời xanh." },
+            { english: "rain", vietnamese: "mưa", englishExample: "The rain stops and the sun comes out.", vietnameseExample: "Mưa tạnh và mặt trời ló ra." },
+            { english: "grass", vietnamese: "cỏ", englishExample: "The grass is wet after the rain.", vietnameseExample: "Cỏ ướt sau cơn mưa." }
+          ]
+        },
+        {
+          title: "50. Common Phrases & Expressions (Lớp 5)",
+          words: [
+            { english: "How are you?", vietnamese: "Bạn khỏe không?", englishExample: "How are you today?", vietnameseExample: "Hôm nay bạn thế nào?" },
+            { english: "What's your name?", vietnamese: "Tên bạn là gì?", englishExample: "What's your name?", vietnameseExample: "Tên bạn là gì?" },
+            { english: "How old are you?", vietnamese: "Bạn bao nhiêu tuổi?", englishExample: "I'm eleven years old.", vietnameseExample: "Tôi 11 tuổi." },
+            { english: "Where are you from?", vietnamese: "Bạn từ đâu tới?", englishExample: "I'm from Vietnam.", vietnameseExample: "Tôi đến từ Việt Nam." },
+            { english: "What time is it?", vietnamese: "Mấy giờ rồi?", englishExample: "It's nine o'clock.", vietnameseExample: "Bây giờ là 9 giờ." },
+            { english: "What do you like?", vietnamese: "Bạn thích gì?", englishExample: "I like reading English stories.", vietnameseExample: "Tôi thích đọc truyện tiếng Anh." },
+            { english: "Can you help me?", vietnamese: "Bạn giúp tôi được không?", englishExample: "Can you help me with my homework?", vietnameseExample: "Bạn có thể giúp tôi làm bài tập không?" },
+            { english: "Let's go!", vietnamese: "Đi thôi!", englishExample: "Let's go to the park!", vietnameseExample: "Đi thôi, ra công viên nào!" },
+            { english: "See you later!", vietnamese: "Gặp lại sau!", englishExample: "See you later, friends!", vietnameseExample: "Gặp lại sau nhé, các bạn!" },
+            { english: "Thank you very much!", vietnamese: "Cảm ơn rất nhiều!", englishExample: "Thank you very much, teacher!", vietnameseExample: "Cảm ơn cô rất nhiều!" },
+            { english: "What's the weather like today?", vietnamese: "Thời tiết hôm nay thế nào?", englishExample: "What's the weather like today?", vietnameseExample: "Hôm nay thời tiết thế nào?" },
+            { english: "It's sunny.", vietnamese: "Trời nắng.", englishExample: "It's sunny.", vietnameseExample: "Trời nắng." },
+            { english: "It's cloudy.", vietnamese: "Trời nhiều mây.", englishExample: "It's cloudy.", vietnameseExample: "Trời nhiều mây." },
+            { english: "It's rainy.", vietnamese: "Trời mưa.", englishExample: "It's rainy.", vietnameseExample: "Trời mưa." },
+            { english: "It's windy.", vietnamese: "Trời có gió.", englishExample: "It's windy.", vietnameseExample: "Trời có gió." },
+            { english: "What are you doing?", vietnamese: "Bạn đang làm gì vậy?", englishExample: "What are you doing?", vietnameseExample: "Bạn đang làm gì vậy?" },
+            { english: "I'm doing my homework.", vietnamese: "Mình đang làm bài tập.", englishExample: "I'm doing my homework.", vietnameseExample: "Mình đang làm bài tập." },
+            { english: "What are they doing?", vietnamese: "Họ đang làm gì?", englishExample: "What are they doing?", vietnameseExample: "Họ đang làm gì?" },
+            { english: "They are playing football.", vietnamese: "Họ đang chơi bóng đá.", englishExample: "They are playing football.", vietnameseExample: "Họ đang chơi bóng đá." },
+            { english: "What time do you get up?", vietnamese: "Bạn dậy lúc mấy giờ?", englishExample: "What time do you get up?", vietnameseExample: "Bạn dậy lúc mấy giờ?" },
+            { english: "I get up at six o'clock.", vietnamese: "Mình dậy lúc sáu giờ.", englishExample: "I get up at six o'clock.", vietnameseExample: "Mình dậy lúc sáu giờ." },
+            { english: "What do you do after school?", vietnamese: "Bạn làm gì sau giờ học?", englishExample: "What do you do after school?", vietnameseExample: "Bạn làm gì sau giờ học?" },
+            { english: "I watch TV or play with friends.", vietnamese: "Mình xem TV hoặc chơi với bạn.", englishExample: "I watch TV or play with friends.", vietnameseExample: "Mình xem TV hoặc chơi với bạn." },
+            { english: "What subject do you like best?", vietnamese: "Bạn thích môn học nào nhất?", englishExample: "What subject do you like best?", vietnameseExample: "Bạn thích môn học nào nhất?" },
+            { english: "I like English best.", vietnamese: "Mình thích môn Tiếng Anh nhất.", englishExample: "I like English best.", vietnameseExample: "Mình thích môn Tiếng Anh nhất." },
+            { english: "Where are you going?", vietnamese: "Bạn đang đi đâu vậy?", englishExample: "Where are you going?", vietnameseExample: "Bạn đang đi đâu vậy?" },
+            { english: "I'm going to the library.", vietnamese: "Mình đang đi đến thư viện.", englishExample: "I'm going to the library.", vietnameseExample: "Mình đang đi đến thư viện." },
+            { english: "Would you like some milk?", vietnamese: "Bạn có muốn uống chút sữa không?", englishExample: "Would you like some milk?", vietnameseExample: "Bạn có muốn uống chút sữa không?" },
+            { english: "Yes, please.", vietnamese: "Vâng, cảm ơn.", englishExample: "Yes, please.", vietnameseExample: "Vâng, cảm ơn." },
+            { english: "No, thanks.", vietnamese: "Không, cảm ơn.", englishExample: "No, thanks.", vietnameseExample: "Không, cảm ơn." },
+            { english: "What does your father do?", vietnamese: "Bố bạn làm nghề gì?", englishExample: "What does your father do?", vietnameseExample: "Bố bạn làm nghề gì?" },
+            { english: "He is a doctor.", vietnamese: "Ông ấy là bác sĩ.", englishExample: "He is a doctor.", vietnameseExample: "Ông ấy là bác sĩ." },
+            { english: "How many people are there in your family?", vietnamese: "Gia đình bạn có bao nhiêu người?", englishExample: "How many people are there in your family?", vietnameseExample: "Gia đình bạn có bao nhiêu người?" },
+            { english: "There are four people in my family.", vietnamese: "Gia đình tôi có bốn người.", englishExample: "There are four people in my family.", vietnameseExample: "Gia đình tôi có bốn người." },
+            { english: "What do you do in your free time?", vietnamese: "Bạn làm gì lúc rảnh rỗi?", englishExample: "What do you do in your free time?", vietnameseExample: "Bạn làm gì lúc rảnh rỗi?" },
+            { english: "I read books and play sports.", vietnamese: "Tôi đọc sách và chơi thể thao.", englishExample: "I read books and play sports.", vietnameseExample: "Tôi đọc sách và chơi thể thao." },
+            { english: "What day is it today?", vietnamese: "Hôm nay là thứ mấy?", englishExample: "What day is it today?", vietnameseExample: "Hôm nay là thứ mấy?" },
+            { english: "It's Monday.", vietnamese: "Hôm nay là thứ Hai.", englishExample: "It's Monday.", vietnameseExample: "Hôm nay là thứ Hai." },
+            { english: "Can I borrow your pen?", vietnamese: "Mình có thể mượn bút của bạn không?", englishExample: "Can I borrow your pen?", vietnameseExample: "Mình có thể mượn bút của bạn không?" },
+            { english: "Sure. Here you are.", vietnamese: "Được chứ. Của bạn đây.", englishExample: "Sure. Here you are.", vietnameseExample: "Được chứ. Của bạn đây." },
+            { english: "What's wrong with you?", vietnamese: "Bạn bị sao vậy?", englishExample: "What's wrong with you?", vietnameseExample: "Bạn bị sao vậy?" },
+            { english: "I have a headache.", vietnamese: "Mình bị đau đầu.", englishExample: "I have a headache.", vietnameseExample: "Mình bị đau đầu." },
+            { english: "How often do you go to the zoo?", vietnamese: "Bạn đi sở thú bao lâu một lần?", englishExample: "How often do you go to the zoo?", vietnameseExample: "Bạn đi sở thú bao lâu một lần?" },
+            { english: "I go there once a month.", vietnamese: "Mình đi đó mỗi tháng một lần.", englishExample: "I go there once a month.", vietnameseExample: "Mình đi đó mỗi tháng một lần." },
+            { english: "What do you want to be in the future?", vietnamese: "Bạn muốn làm nghề gì trong tương lai?", englishExample: "What do you want to be in the future?", vietnameseExample: "Bạn muốn làm nghề gì trong tương lai?" },
+            { english: "I want to be a teacher.", vietnamese: "Mình muốn trở thành giáo viên.", englishExample: "I want to be a teacher.", vietnameseExample: "Mình muốn trở thành giáo viên." }
+          ]
+        }
+      ];
+
+      // Components from components/
+      const SpeakerIcon = () => React.createElement(
+        "svg",
+        {
+          xmlns: "http://www.w3.org/2000/svg",
+          className: "h-8 w-8",
+          fill: "none",
+          viewBox: "0 0 24 24",
+          stroke: "currentColor"
+        },
+        React.createElement("path", {
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          d: "M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
+        })
+      );
+
+      const TrophyIcon = () => React.createElement(
+        "svg",
+        {
+          xmlns: "http://www.w3.org/2000/svg",
+          className: "h-16 w-16",
+          viewBox: "0 0 20 20",
+          fill: "currentColor"
+        },
+        React.createElement("path", { d: "M17.92,3.39a1,1,0,0,0-1.33-.22L12,6.1,7.41,3.17a1,1,0,0,0-1.33.22L2.1,9.45a1,1,0,0,0,0,1.1l2.1,6.28a1,1,0,0,0,1,.67H14.8a1,1,0,0,0,1-.67l2.1-6.28a1,1,0,0,0,0-1.1ZM13,16H7L5.5,12,3,9.4,4.5,7.4l3,2.25a1,1,0,0,0,1,0l3-2.25L13,9.4,14.5,12Z" })
+      );
+
+      const WrongAnswersModal = ({ isOpen, onClose, mistakes }) => {
+        if (!isOpen) {
+          return null;
+        }
+
+        return React.createElement(
+          "div",
+          {
+            className: "fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50",
+            onClick: onClose
+          },
+          React.createElement(
+            "div",
+            {
+              className: "bg-white rounded-lg shadow-xl w-full max-w-lg max-h-[80vh] flex flex-col",
+              onClick: (e) => e.stopPropagation()
+            },
+            React.createElement(
+              "div",
+              { className: "p-6 border-b border-gray-200 sticky top-0 bg-white" },
+              React.createElement("h2", { className: "text-2xl font-bold text-gray-800" }, "Words to Review"),
+              React.createElement("p", { className: "text-gray-500" }, "Here are the words you had trouble with.")
+            ),
+            React.createElement(
+              "div",
+              { className: "p-6 overflow-y-auto" },
+              mistakes.length === 0
+                ? React.createElement("p", { className: "text-center text-gray-500 py-8" }, "No mistakes yet. Great job!")
+                : React.createElement(
+                    "ul",
+                    { className: "divide-y divide-gray-200" },
+                    mistakes.map((mistake, index) =>
+                      React.createElement(
+                        "li",
+                        {
+                          key: index,
+                          className: "py-4 flex flex-col items-start select-none",
+                          onContextMenu: (e) => e.preventDefault()
+                        },
+                        React.createElement(
+                          "div",
+                          { className: "flex justify-between items-center w-full" },
+                          React.createElement("span", { className: "text-lg text-gray-800 font-medium" }, mistake.word.english),
+                          React.createElement("span", { className: "text-gray-600" }, mistake.word.vietnamese)
+                        ),
+                        mistake.sentenceErrorCount > 0 &&
+                          React.createElement("p", { className: "text-sm font-semibold text-red-600 mt-1" }, `Sentence mistakes: ${mistake.sentenceErrorCount}`),
+                        mistake.word.englishExample &&
+                          React.createElement("p", { className: "text-xl text-gray-500 mt-1 italic" }, `e.g., "${mistake.word.englishExample}"`)
+                      )
+                    )
+                  )
+            ),
+            React.createElement(
+              "div",
+              { className: "p-6 border-t border-gray-200 sticky bottom-0 bg-white" },
+              React.createElement(
+                "button",
+                {
+                  onClick: onClose,
+                  className: "w-full p-3 bg-sky-500 text-white font-bold rounded-lg hover:bg-sky-600 transition-colors"
+                },
+                "Close"
+              )
+            )
+          )
+        );
+      };
+      
+      const GameSummary = ({ score, total, onShowWrongAnswers, onNextTopic, onReturnToMenu }) => {
+        return React.createElement(
+          "div",
+          { className: "flex flex-col items-center justify-center min-h-screen p-4" },
+          React.createElement(
+            "div",
+            { className: "w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 text-center border border-gray-200" },
+            React.createElement(
+              "div", { className: "flex justify-center text-sky-400 mb-4" },
+              React.createElement(TrophyIcon)
+            ),
+            React.createElement("h1", { className: "text-3xl font-bold text-sky-600 mb-2" }, "Topic Complete!"),
+            React.createElement("p", { className: "text-gray-600 mb-6" }, "Great job! Here's how you did."),
+            React.createElement(
+              "div", { className: "my-8" },
+              React.createElement("p", { className: "text-lg text-gray-800" }, "Your Score"),
+              React.createElement("p", { className: "text-6xl font-bold text-green-500" }, score, React.createElement("span", { className: "text-3xl text-gray-500" }, `/${total}`))
+            ),
+            React.createElement(
+              "div", { className: "space-y-3" },
+              React.createElement("button", { onClick: onNextTopic, className: "w-full p-4 bg-sky-500 text-white font-bold rounded-lg hover:bg-sky-600 transition-transform hover:scale-105 transform duration-200" }, "Continue to Next Topic"),
+              React.createElement("button", { onClick: onShowWrongAnswers, className: "w-full p-4 bg-gray-200 text-gray-800 font-bold rounded-lg hover:bg-gray-300 transition-transform hover:scale-105 transform duration-200" }, "Review Mistakes"),
+              React.createElement("button", { onClick: onReturnToMenu, className: "w-full p-3 bg-transparent text-gray-600 font-bold rounded-lg hover:bg-gray-100 transition-colors" }, "Back to Main Menu")
+            )
+          )
+        );
+      };
+
+      const Game = ({ topic, onReturnToMenu, onNextTopic }) => {
+        const words = useMemo(() => [...topic.words].sort(() => 0.5 - Math.random()), [topic]);
+        
+        const [currentWordIndex, setCurrentWordIndex] = useState(0);
+        const [userInput, setUserInput] = useState('');
+        const [score, setScore] = useState(0);
+        const [attempts, setAttempts] = useState(1);
+        const [wrongAnswers, setWrongAnswers] = useState([]);
+        const [isFinished, setIsFinished] = useState(false);
+        const [showHint, setShowHint] = useState(false);
+        const [isHintVisible, setIsHintVisible] = useState(false);
+        const [showWrongAnswersModal, setShowWrongAnswersModal] = useState(false);
+        const [feedback, setFeedback] = useState(null);
+        const [gameStage, setGameStage] = useState('word');
+        const [isPreviewVisible, setIsPreviewVisible] = useState(false);
+        const inputRef = useRef(null);
+        const currentWord = words[currentWordIndex];
+
+        const speak = useCallback((text, onEndCallback = null) => {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            if (onEndCallback && typeof onEndCallback === 'function') {
+              utterance.onend = onEndCallback;
+            }
+            window.speechSynthesis.speak(utterance);
+          } else if (onEndCallback && typeof onEndCallback === 'function') {
+            onEndCallback();
+          }
+        }, []);
+
+        useEffect(() => {
+          if (currentWord) {
+            const textToSpeak = gameStage === 'word' ? currentWord.english : (currentWord.englishExample || '');
+
+            if (textToSpeak) {
+              setIsPreviewVisible(true);
+              const playSecondTimeAndHide = () => {
+                speak(textToSpeak, () => {
+                  setIsPreviewVisible(false);
+                  if (inputRef.current) inputRef.current.focus();
+                });
+              };
+              speak(textToSpeak, playSecondTimeAndHide);
+            } else {
+              setIsPreviewVisible(false);
+              if (inputRef.current) inputRef.current.focus();
+            }
+          }
+          return () => {
+            if ('speechSynthesis' in window) {
+              window.speechSynthesis.cancel();
+            }
+          };
+        }, [currentWord, gameStage, speak]);
+
+        useEffect(() => {
+            if (feedback) {
+                const timer = setTimeout(() => setFeedback(null), 2500);
+                return () => clearTimeout(timer);
+            }
+        }, [feedback]);
+
+        const normalizeSentence = (str) => str.trim().toLowerCase().replace(/[.,!?]/g, '').replace(/[\u2018\u2019']/g, "'");
+
+        const handleNextWord = useCallback(() => {
+          if (currentWordIndex < words.length - 1) {
+            setCurrentWordIndex(prev => prev + 1);
+            setUserInput('');
+            setAttempts(1);
+            setShowHint(false);
+            setFeedback(null);
+            setGameStage('word');
+          } else {
+            setIsFinished(true);
+          }
+        }, [currentWordIndex, words.length]);
+        
+        const handleTransitionToSentence = useCallback(() => {
+          if (currentWord.englishExample) {
+              setGameStage('sentence');
+              setUserInput('');
+              setFeedback(null);
+              setAttempts(1);
+              setShowHint(false);
+          } else {
+              handleNextWord();
+          }
+        }, [currentWord, handleNextWord]);
+
+        const handleSubmit = (e) => {
+          e.preventDefault();
+          if (!userInput.trim() || feedback) return;
+
+          if (gameStage === 'word') {
+              const isCorrect = normalizeSentence(userInput) === normalizeSentence(currentWord.english);
+              if (isCorrect) {
+                setFeedback({type: 'correct', message: 'Correct!', example: currentWord.englishExample});
+                if (attempts === 1) {
+                  setScore(prev => prev + 1);
+                }
+                setTimeout(handleTransitionToSentence, 2500);
+              } else {
+                setFeedback({type: 'incorrect', message: 'Incorrect, try again!'});
+                if (attempts === 1) {
+                    setWrongAnswers(prev => {
+                        if (!prev.some(m => m.word.english === currentWord.english)) {
+                            return [...prev, { word: currentWord, sentenceErrorCount: 0 }];
+                        }
+                        return prev;
+                    });
+                }
+                setAttempts(prev => prev + 1);
+                if (attempts >= 1) {
+                  setShowHint(true);
+                }
+              }
+          } else { // gameStage === 'sentence'
+              if (!currentWord.englishExample) return;
+              
+              const isCorrect = normalizeSentence(userInput) === normalizeSentence(currentWord.englishExample);
+              if (isCorrect) {
+                  setFeedback({ type: 'correct', message: 'Excellent!' });
+                  setTimeout(handleNextWord, 1000);
+              } else {
+                  setFeedback({ type: 'incorrect', message: 'Not quite, listen again!' });
+                  setAttempts(prev => prev + 1);
+                  if (attempts >= 1) {
+                    setShowHint(true);
+                  }
+                  setWrongAnswers(prev => {
+                      const existingMistakeIndex = prev.findIndex(m => m.word.english === currentWord.english);
+                      if (existingMistakeIndex > -1) {
+                          const updatedMistakes = [...prev];
+                          updatedMistakes[existingMistakeIndex].sentenceErrorCount += 1;
+                          return updatedMistakes;
+                      } else {
+                          return [...prev, { word: currentWord, sentenceErrorCount: 1 }];
+                      }
+                  });
+              }
+          }
+        };
+
+        const handleListenAgain = useCallback(() => {
+            const textToSpeak = gameStage === 'word' ? currentWord.english : (currentWord.englishExample || '');
+            if (textToSpeak) {
+                setIsPreviewVisible(true);
+                speak(textToSpeak, () => {
+                    setIsPreviewVisible(false);
+                    if (inputRef.current) inputRef.current.focus();
+                });
+            }
+        }, [currentWord, gameStage, speak]);
+
+        if (isFinished) {
+          return React.createElement(GameSummary, { score, total: words.length, onShowWrongAnswers: () => setShowWrongAnswersModal(true), onNextTopic, onReturnToMenu });
+        }
+
+        if (!currentWord) {
+          return React.createElement("div", { className: "text-center p-8" }, "Loading topic...");
+        }
+        
+        const getInputBorderColor = () => {
+            if (!feedback) return 'border-gray-300 focus:border-sky-500';
+            return feedback.type === 'correct' ? 'border-green-500 animate-pulse' : 'border-red-500 animate-pulse';
+        }
+
+        const progressPercentage = ((currentWordIndex) / words.length) * 100;
+
+        return React.createElement(
+          "div", { className: "flex flex-col items-center justify-center min-h-screen p-4" },
+          React.createElement(
+            "div", { className: "w-full max-w-xl bg-white rounded-2xl shadow-2xl p-6 md:p-8 relative overflow-hidden border border-gray-200" },
+            React.createElement("div", { className: "w-full bg-gray-200 rounded-full h-2.5 absolute top-0 left-0" },
+              React.createElement("div", { className: "bg-sky-400 h-2.5 rounded-full", style: { width: `${progressPercentage}%`, transition: 'width 0.5s ease-in-out' } })
+            ),
+            React.createElement("div", { className: "absolute top-4 left-4" },
+              React.createElement("button", { onClick: onReturnToMenu, className: "text-gray-500 hover:text-sky-600 transition-colors text-sm" }, "← Change Topic")
+            ),
+            React.createElement("div", { className: "absolute top-4 right-4" },
+              React.createElement("button", { onClick: () => setShowWrongAnswersModal(true), className: "text-gray-500 hover:text-sky-600 transition-colors text-sm" }, `Mistakes (${wrongAnswers.length})`)
+            ),
+            React.createElement("div", { className: "text-center mt-12" },
+              React.createElement("h2", { className: "text-2xl font-bold text-sky-600 mb-2" }, topic.title),
+              React.createElement("p", { className: "text-gray-500" }, `Word ${currentWordIndex + 1} of ${words.length} • Score: ${score}`)
+            ),
+            React.createElement("div", { className: "my-8 text-center min-h-[160px] flex flex-col justify-center items-center select-none", onContextMenu: (e) => e.preventDefault() },
+              isPreviewVisible
+                ? ( gameStage === 'word'
+                    ? React.createElement(React.Fragment, null,
+                        React.createElement("p", { className: "text-4xl md:text-5xl font-semibold text-sky-700 mb-2 animate-pulse" }, currentWord.english),
+                        React.createElement("p", { className: "text-lg text-gray-500" }, `(${currentWord.vietnamese})`)
+                      )
+                    : React.createElement(React.Fragment, null,
+                        React.createElement("p", { className: "text-2xl text-sky-700 mb-2 italic animate-pulse" }, `"${currentWord.englishExample}"`),
+                        React.createElement("p", { className: "text-lg text-gray-500" }, `(${currentWord.vietnameseExample})`)
+                      )
+                  )
+                : ( gameStage === 'word'
+                    ? React.createElement(React.Fragment, null,
+                        React.createElement("p", { className: "text-4xl md:text-5xl font-semibold text-gray-900 mb-2" }, currentWord.vietnamese),
+                        currentWord.vietnameseExample && React.createElement("p", { className: "text-xl text-gray-500 mt-2 italic" }, `"${currentWord.vietnameseExample}"`)
+                      )
+                    : React.createElement(React.Fragment, null,
+                        React.createElement("p", { className: "text-2xl font-semibold text-gray-800 mb-2" }, "Listen and type the sentence:"),
+                        currentWord.vietnameseExample && React.createElement("p", { className: "text-2xl text-gray-700 mb-2 italic" }, `"${currentWord.vietnameseExample}"`),
+                        React.createElement("p", { className: "text-lg text-gray-500" }, `(${currentWord.english} - ${currentWord.vietnamese})`)
+                      )
+                  ),
+              React.createElement("button", { onClick: handleListenAgain, className: "text-gray-500 hover:text-sky-500 transition-colors p-2 rounded-full active:scale-90 transform mt-2" },
+                React.createElement(SpeakerIcon)
+              )
+            ),
+            React.createElement("form", { onSubmit: handleSubmit, className: "space-y-4" },
+              React.createElement("input", {
+                ref: inputRef,
+                type: "text",
+                value: userInput,
+                onChange: (e) => setUserInput(e.target.value),
+                placeholder: gameStage === 'word' ? "Type the English word..." : "Type the English sentence...",
+                className: `w-full p-4 text-center text-lg bg-gray-100 border-2 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all duration-200 ${getInputBorderColor()}`,
+                autoCapitalize: "none",
+                autoComplete: "off",
+                autoCorrect: "off"
+              }),
+              React.createElement("button", { type: "submit", className: "w-full p-4 bg-sky-500 text-white font-bold rounded-lg hover:bg-sky-600 transition-transform hover:scale-105 transform duration-200 disabled:bg-gray-200 disabled:cursor-not-allowed disabled:scale-100" }, "Submit")
+            ),
+            React.createElement("div", { className: "mt-4 min-h-[48px] flex items-center justify-center" },
+              showHint && !feedback && React.createElement("div", { className: "relative" },
+                React.createElement("button", {
+                  onMouseDown: () => setIsHintVisible(true),
+                  onMouseUp: () => setIsHintVisible(false),
+                  onTouchStart: () => setIsHintVisible(true),
+                  onTouchEnd: () => setIsHintVisible(false),
+                  className: "px-4 py-2 bg-sky-500 text-white rounded-lg hover:bg-sky-600 transition-colors"
+                }, "Hold for Hint"),
+                isHintVisible && React.createElement("div", { className: "absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-white p-3 rounded-lg border border-gray-300 shadow-lg z-10 select-none" },
+                  React.createElement("p", { className: "text-sky-700 font-mono whitespace-nowrap" }, gameStage === 'word' ? currentWord.english : currentWord.englishExample)
+                )
+              ),
+              feedback && React.createElement(
+                "div", 
+                { className: "text-center" },
+                React.createElement("p", { className: `text-lg font-semibold ${feedback.type === 'correct' ? 'text-green-500' : 'text-red-500'}` }, feedback.message),
+                feedback.example && React.createElement("p", { className: "text-lg text-gray-500 mt-1 italic" }, `e.g., "${feedback.example}"`)
+              )
+            )
+          ),
+          React.createElement(WrongAnswersModal, { isOpen: showWrongAnswersModal, onClose: () => setShowWrongAnswersModal(false), mistakes: wrongAnswers })
+        );
+      };
+
+      // App component and its sub-components
+      const WelcomeScreen = ({ onNameSubmit }) => {
+          const [name, setName] = useState('');
+
+          const handleSubmit = (e) => {
+              e.preventDefault();
+              if (name.trim()) {
+                  onNameSubmit(name.trim());
+              }
+          };
+
+          return React.createElement(
+              "div",
+              { className: "flex flex-col items-center justify-center min-h-screen p-4 text-center" },
+              React.createElement(
+                  "div",
+                  { className: "w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 border border-gray-200" },
+                  React.createElement("h1", { className: "text-4xl font-bold text-sky-600 mb-2" }, "Vocabulary Challenge"),
+                  React.createElement("p", { className: "text-gray-600 mb-8" }, "Enter your name to start learning!"),
+                  React.createElement(
+                      "form",
+                      { onSubmit: handleSubmit, className: "flex flex-col gap-4" },
+                      React.createElement("input", {
+                          type: "text",
+                          value: name,
+                          onChange: (e) => setName(e.target.value),
+                          placeholder: "Your Name",
+                          className: "w-full p-4 text-center text-lg bg-gray-100 border-2 border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all duration-200",
+                          maxLength: 20
+                      }),
+                      React.createElement(
+                          "button",
+                          {
+                              type: "submit",
+                              disabled: !name.trim(),
+                              className: "w-full p-4 bg-sky-500 text-white font-bold rounded-lg hover:bg-sky-600 transition-transform hover:scale-105 transform duration-200 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed disabled:scale-100"
+                          },
+                          "Start Learning"
+                      )
+                  )
+              )
+          );
+      };
+
+      const topicColors = [
+        'bg-rose-100 border-rose-300 hover:bg-rose-200 text-rose-800 focus:ring-rose-500',
+        'bg-blue-100 border-blue-300 hover:bg-blue-200 text-blue-800 focus:ring-blue-500',
+        'bg-cyan-100 border-cyan-300 hover:bg-cyan-200 text-cyan-800 focus:ring-cyan-500',
+        'bg-amber-100 border-amber-300 hover:bg-amber-200 text-amber-800 focus:ring-amber-500',
+        'bg-violet-100 border-violet-300 hover:bg-violet-200 text-violet-800 focus:ring-violet-500',
+        'bg-fuchsia-100 border-fuchsia-300 hover:bg-fuchsia-200 text-fuchsia-800 focus:ring-fuchsia-500',
+        'bg-emerald-100 border-emerald-300 hover:bg-emerald-200 text-emerald-800 focus:ring-emerald-500',
+        'bg-sky-100 border-sky-300 hover:bg-sky-200 text-sky-800 focus:ring-sky-500',
+        'bg-lime-100 border-lime-300 hover:bg-lime-200 text-lime-800 focus:ring-lime-500',
+        'bg-orange-100 border-orange-300 hover:bg-orange-200 text-orange-800 focus:ring-orange-500',
+        'bg-teal-100 border-teal-300 hover:bg-teal-200 text-teal-800 focus:ring-teal-500',
+        'bg-indigo-100 border-indigo-300 hover:bg-indigo-200 text-indigo-800 focus:ring-indigo-500',
+        'bg-pink-100 border-pink-300 hover:bg-pink-200 text-pink-800 focus:ring-pink-500',
+        'bg-yellow-100 border-yellow-300 hover:bg-yellow-200 text-yellow-800 focus:ring-yellow-500',
+        'bg-green-100 border-green-300 hover:bg-green-200 text-green-800 focus:ring-green-500',
+      ];
+
+      const TopicSelector = ({ playerName, onSelectTopic }) => {
+        return React.createElement(
+          "div", { className: "flex flex-col items-center min-h-screen p-4" },
+          React.createElement(
+            "div", { className: "w-full max-w-6xl text-center py-8" },
+            React.createElement("h1", { className: "text-3xl md:text-4xl font-bold text-gray-800 mb-2" }, `Welcome, ${playerName}!`),
+            React.createElement("p", { className: "text-lg text-gray-600 mb-8" }, "Choose a topic to begin your challenge."),
+            React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4" },
+              vocabularyData.map((topic, index) =>
+                React.createElement(
+                  "button",
+                  {
+                    key: index,
+                    onClick: () => onSelectTopic(topic),
+                    className: `p-4 rounded-lg shadow-md border hover:scale-105 transform transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-opacity-75 ${topicColors[index % topicColors.length]}`
+                  },
+                  React.createElement("h2", { className: "text-lg font-semibold" }, topic.title),
+                  React.createElement("p", { className: "mt-1 opacity-80" }, `${topic.words.length} words`)
+                )
+              )
+            )
+          )
+        );
+      };
+
+      const App = () => {
+        const [playerName, setPlayerName] = useState('');
+        const [currentTopic, setCurrentTopic] = useState(null);
+        const [topicIndex, setTopicIndex] = useState(null);
+
+        const handleNameSubmit = useCallback((name) => {
+          setPlayerName(name);
+        }, []);
+
+        const handleSelectTopic = useCallback((topic) => {
+          const index = vocabularyData.findIndex(t => t.title === topic.title);
+          setCurrentTopic(topic);
+          setTopicIndex(index);
+        }, []);
+        
+        const handleReturnToMenu = useCallback(() => {
+            setCurrentTopic(null);
+            setTopicIndex(null);
+        }, []);
+
+        const handleNextTopic = useCallback(() => {
+          if (topicIndex !== null && topicIndex < vocabularyData.length - 1) {
+              const nextIndex = topicIndex + 1;
+              setCurrentTopic(vocabularyData[nextIndex]);
+              setTopicIndex(nextIndex);
+          } else {
+              handleReturnToMenu();
+          }
+        }, [topicIndex, handleReturnToMenu]);
+
+        if (!playerName) {
+          return React.createElement(WelcomeScreen, { onNameSubmit: handleNameSubmit });
+        }
+
+        if (!currentTopic) {
+          return React.createElement(TopicSelector, { playerName, onSelectTopic: handleSelectTopic });
+        }
+
+        return React.createElement(Game, { 
+            topic: currentTopic, 
+            onReturnToMenu: handleReturnToMenu, 
+            onNextTopic: handleNextTopic 
+        });
+      };
+
+      // Entry point from index.tsx
+      const rootElement = document.getElementById('root');
+      if (!rootElement) {
+        throw new Error("Could not find root element to mount to");
+      }
+
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(React.createElement(App));
+    </script>
+  </body>
+</html>
